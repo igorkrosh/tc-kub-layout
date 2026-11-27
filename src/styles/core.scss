@@ -1,0 +1,177 @@
+body
+{
+    margin: 0;
+    color: #000;
+    background: #fff;
+}
+
+body.lock
+{
+    overflow: hidden;
+}
+
+*, ::after, ::before
+{
+    box-sizing: border-box;
+}
+
+a
+{
+    color: inherit;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+button, input, select
+{
+    outline: none;
+}
+
+button, a
+{
+    cursor: pointer;
+}
+
+.modal
+{
+    color: black;
+}
+
+/***Container***/
+
+.container
+{
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 15px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media(max-width: 1440px)
+{
+    .container
+    {
+        max-width: 1200px;
+    }
+}
+
+@media(max-width: 1200px)
+{
+    .container
+    {
+        max-width: 1024px;
+    }
+}
+
+@media(max-width: 1024px)
+{
+    .container
+    {
+        max-width: 992px;
+    }
+}
+
+@media(max-width: 992px)
+{
+    .container
+    {
+        max-width: 768px;
+    }
+}
+
+@media(max-width: 768px)
+{
+    .container
+    {
+        max-width: 576px;
+    }
+}
+
+@media(max-width: 576px)
+{
+    .container
+    {
+        max-width: 100%;
+    }
+}
+
+.blocker
+{
+    z-index: 100;
+}
+
+.tab-viewer
+{
+    position: relative;
+    transition: 0.5s;
+
+    .tab:not(.active)
+    {
+        position: absolute;
+        top: 0;
+        display: none;
+    }
+}
+
+
+.btn-menu
+{
+    width: 40px;
+    height: 40px;
+    border: none;
+    position: relative;
+    transition: 0.5s;
+    background: none;
+    display: none;
+}
+
+.btn-menu:before, .btn-menu:after, .btn-menu span
+{
+    height: 2px;
+    position: absolute;
+    background: #000;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: 0.5s;
+}
+
+.btn-menu span
+{
+    width: 65%;
+}
+
+.btn-menu:before
+{
+    content: "";
+    width: 65%;
+    transform: translate(-50%, -6px);
+}
+
+.btn-menu:after
+{
+    content: "";
+    width: 65%;
+    transform: translate(-50%, 6px);
+}
+
+.btn-menu:hover:after, .btn-menu:hover:before, .btn-menu:hover span
+{
+    width: 65%;
+}
+
+.btn-menu.active span
+{
+    opacity: 0;
+}
+
+.btn-menu.active:after
+{
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.btn-menu.active:before
+{
+    transform: translate(-50%, -50%) rotate(135deg);
+}

@@ -1,0 +1,11 @@
+@use '@src/styles/variables';
+@use '@src/styles/fonts';
+@use '@src/styles/animations';
+@use '@src/styles/core';
+
+@forward '@node/owl.carousel/dist/assets/owl.carousel';
+@forward '@node/owl.carousel/dist/assets/owl.theme.default.min';
+
+@forward '@node/jquery-modal/jquery.modal.min';
+
+@forward "@node/simple-lightbox/dist/simpleLightbox.min";

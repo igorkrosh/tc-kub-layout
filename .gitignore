@@ -1,0 +1,15 @@
+.DS_Store
+.idea
+.local
+.run
+node_modules
+public
+dist
+assets/fonts/converted/
+src/styles/fonts.scss
+
+# Исходники макета: PSD тяжёлый (80 МБ), в репозитории держим только JPG-превью
+.design/*.psd
+
+# Служебные файлы DSH Canvas
+DSH聊天生成图片/

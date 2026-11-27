@@ -1,0 +1,11 @@
+mixin IncludeCSS(filename)
+    - let path = `@src/styles/${filename}`
+    link(rel="stylesheet", href=path)
+
+mixin IncludeJS(filename)
+    - let path = `@src/scripts/${filename}`
+    script(src=path)
+
+mixin BtnMenu()
+    button.btn-menu
+        span
