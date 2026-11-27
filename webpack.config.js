@@ -41,6 +41,10 @@ module.exports = {
         static: {
             directory: path.join(__dirname, './'),
             serveIndex: true,
+            // Слежение за всем корнем проекта (по умолчанию включено) держит файлы
+            // открытыми и роняет dev-сервер на EBUSY, когда редактор пишет файл через
+            // временную папку. Пересборку и HMR обеспечивает вотчер самой сборки.
+            watch: false,
         },
         client: {
             logging: 'error'
