@@ -3,3 +3,10 @@ extends @src/layouts/default
 //- Вёрстка главной страницы ТЦ «Куб» по макету .design/Главная.psd
 //- Секции: шапка, hero-слайдер, «Куб в цифрах», категории, промо, подвал
 block content
+    //- hero-stage держит шапку и hero зафиксированными, пока на них наезжает блок цифр.
+    //- Высота stage = hero + блок цифр, поэтому sticky работает ровно на эту дистанцию.
+    .hero-stage
+        .header-holder
+            include @src/components/core/header
+        include @src/components/sections/hero
+        include @src/components/sections/numbers

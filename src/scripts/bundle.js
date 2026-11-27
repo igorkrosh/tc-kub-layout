@@ -3,6 +3,14 @@ require('owl.carousel');
 require('jquery-modal');
 require('jquery-mask-plugin');
 
+const { gsap } = require('gsap');
+const { ScrollTrigger } = require('gsap/ScrollTrigger');
+
+global.gsap = gsap;
+global.ScrollTrigger = ScrollTrigger;
+
+gsap.registerPlugin(ScrollTrigger);
+
 global.SimpleLightbox = require('simple-lightbox');
 global.SimpleLightbox.registerAsJqueryPlugin($);
 

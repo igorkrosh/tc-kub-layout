@@ -4,7 +4,8 @@ doctype html
 html(lang="ru")
     include @src/components/core/head
     body
-        include @src/components/core/header
+        //- Шапка вставляется страницей: на главной она живёт внутри hero-сцены
+        //- и должна фиксироваться вместе с hero, пока на него наезжает блок цифр.
         block content
         include @src/components/core/footer
     include @src/components/core/scripts

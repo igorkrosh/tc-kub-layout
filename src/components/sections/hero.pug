@@ -1,0 +1,26 @@
+﻿-
+    //- Пока один макет слайда: пять копий, чтобы карусель, точки и стрелки работали.
+    //- Заменить на реальные слайды, когда появится контент.
+    const heroSlide = {
+        image: 'hero-slide-original.jpg',
+        title: 'Новые впечатления каждый день!',
+        text: 'Шоппинг, встречи, рестораны и отдых - всё, что вы любите в одном месте',
+        link: '#',
+    };
+    const heroSlides = [heroSlide, heroSlide, heroSlide, heroSlide, heroSlide];
+
+section.hero
+    .owl-carousel.hero-slider
+        each slide in heroSlides
+            .hero-slide
+                img.hero-slide-img(src='@assets/images/hero/' + slide.image alt='')
+                .container
+                    .hero-slide-content
+                        h1.hero-slide-title= slide.title
+                        p.hero-slide-text= slide.text
+                        a.hero-slide-btn(href=slide.link) Подробнее
+
+    button.hero-arrow.hero-arrow-prev(type="button" aria-label="Предыдущий слайд")
+        img(src="@assets/images/hero/hero-arrow-prev.png" alt="" width="62" height="62")
+    button.hero-arrow.hero-arrow-next(type="button" aria-label="Следующий слайд")
+        img(src="@assets/images/hero/hero-arrow-next.png" alt="" width="62" height="62")

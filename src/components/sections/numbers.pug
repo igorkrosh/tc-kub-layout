@@ -1,0 +1,49 @@
+-
+    const numbers = {
+        label: 'Куб в цифрах',
+        total: 100,
+        caption: 'магазинов и услуг',
+    };
+
+//- .numbers-scene задаёт длину сцены, .numbers липнет к верху на всё это время
+section.numbers-scene
+    .numbers
+        .numbers-inner
+            .container
+                .numbers-head
+                    span.numbers-label= numbers.label
+                    .numbers-total
+                        span.numbers-total-value(data-count=numbers.total)= numbers.total
+                        span.numbers-total-plus +
+                    p.numbers-total-caption= numbers.caption
+
+            .numbers-diamond.numbers-diamond-1
+                span.numbers-decor.numbers-decor-1a
+                .numbers-square
+                    .numbers-square-inner
+                        span.numbers-value(data-count="5") 5
+                        span.numbers-label-small этажей
+
+            .numbers-diamond.numbers-diamond-2
+                span.numbers-decor.numbers-decor-2a
+                span.numbers-decor.numbers-decor-2b
+                .numbers-square
+                    .numbers-square-inner
+                        span.numbers-value(data-count="10374") 10374
+                        span.numbers-label-small посетителей в мес.
+
+            .numbers-diamond.numbers-diamond-3
+                span.numbers-decor.numbers-decor-3a
+                span.numbers-decor.numbers-decor-3b
+                .numbers-square
+                    .numbers-square-inner
+                        span.numbers-value(data-count="13") 13
+                        span.numbers-label-small лет работы
+
+            .numbers-diamond.numbers-diamond-4
+                span.numbers-decor.numbers-decor-4a
+                .numbers-square
+                    .numbers-square-inner
+                        span.numbers-label-small наземная парковка
+
+            img.numbers-scroll(src="@assets/images/numbers/scroll.png" alt="" width="108" height="108")

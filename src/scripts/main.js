@@ -1,13 +1,262 @@
 $(document).ready(Core);
+$(window).on('load', InitHeroSlider);
 
 function Core()
 {
+    InitNumbersMotion();
     InitOwlCarousel();
+}
+
+/* Блок «Куб в цифрах» — скролл-сцена.
+   `.numbers-scene` задаёт длину сцены (400vh), `.numbers` липнет к верху экрана.
+
+   Схема пошаговая: сцена делится на отрезки — заголовок, затем четыре ромба.
+   Скролл только переключает шаг, а сама анимация играет по времени и доигрывает
+   до конца, даже если остановить колесо. Назад — шаги так же снимаются.
+
+   Без GSAP блок остаётся статичным, но полностью видимым. */
+function InitNumbersMotion()
+{
+    const scene = document.querySelector('.numbers-scene');
+
+    if (!scene || typeof gsap === 'undefined')
+        return;
+
+    const head = document.querySelector('.numbers-head');
+    const diamonds = gsap.utils.toArray('.numbers-diamond');
+
+    if (!diamonds.length)
+        return;
+
+    const COUNT_TIME = 1.4;
+    const SHOW_TIME = .7;
+    const HIDE_TIME = .4;
+    const RISE = 40;           // подъём при появлении — как у заголовка
+
+    function makeCounter(el, plus, rise)
+    {
+        if (!el)
+            return null;
+
+        // в разметке лежит финальное значение — прячем его сразу,
+        // иначе на появляющемся блоке мелькает готовое число
+        el.style.opacity = '0';
+
+        if (plus)
+            plus.style.opacity = '0';
+
+        return {
+            el: el,
+            plus: plus,
+            rise: rise || 0,
+            target: parseFloat(el.dataset.count),
+            state: { v: 0 },
+            tween: null
+        };
+    }
+
+    const total = makeCounter(
+        document.querySelector('.numbers-total-value'),
+        document.querySelector('.numbers-total-plus'),
+        0
+    );
+
+    /* Каждый шаг: элемент, его счётчик и начальное состояние */
+    const items = [];
+
+    if (head)
+        items.push({ el: head, counter: total, isHead: true, from: { y: 40, scale: 1, rotation: 0 } });
+
+    diamonds.forEach(function (el) {
+        items.push({
+            el: el,
+            counter: makeCounter(el.querySelector('[data-count]')),
+            // тот же вход, что у «100+»: лёгкий подъём и проявление
+            from: { y: RISE, scale: 1, rotation: 0 }
+        });
+    });
+
+    const TOTAL = items.length;
+    let current = -1;
+
+    function stopCounter(item)
+    {
+        const counter = item.counter;
+
+        if (!counter)
+            return;
+
+        if (counter.tween) {
+            counter.tween.kill();
+            counter.tween = null;
+        }
+
+        if (counter.appear) {
+            counter.appear.kill();
+            counter.appear = null;
+        }
+
+        counter.state.v = 0;
+        counter.el.textContent = '0';
+        counter.el.style.opacity = '0';
+
+        if (counter.plus)
+            counter.plus.style.opacity = '0';
+    }
+
+    function startCounter(item)
+    {
+        const counter = item.counter;
+
+        if (!counter || counter.tween)
+            return;
+
+        counter.state.v = 0;
+        counter.el.textContent = '0';
+
+        if (counter.plus)
+            counter.plus.style.opacity = '';
+
+        // цифра появляется так же, как блок: подъём и проявление
+        counter.appear = gsap.fromTo(counter.el,
+            { y: RISE, opacity: 0 },
+            { y: 0, opacity: 1, duration: .5, ease: 'power2.out' });
+
+        counter.tween = gsap.to(counter.state, {
+            v: counter.target,
+            duration: COUNT_TIME,
+            ease: 'power2.out',
+            onUpdate: function () {
+                counter.el.textContent = Math.round(counter.state.v);
+            }
+        });
+    }
+
+    function hide(item)
+    {
+        gsap.to(item.el, {
+            opacity: 0,
+            y: item.from.y,
+            scale: item.from.scale,
+            rotation: item.from.rotation,
+            duration: HIDE_TIME,
+            ease: 'power2.in',
+            overwrite: true,
+            onComplete: function () {
+                stopCounter(item);
+            }
+        });
+    }
+
+    function show(item)
+    {
+        stopCounter(item);
+
+        gsap.to(item.el, {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotation: 0,
+            duration: SHOW_TIME,
+            ease: 'power3.out',
+            overwrite: true,
+            onComplete: function () {
+                if (!item.isHead)
+                    startCounter(item);
+            }
+        });
+
+        // «100+» появляется вместе с заголовком, а не после него
+        if (item.isHead)
+            startCounter(item);
+    }
+
+    /* Прогресс сцены: -1, пока блок ещё не встал на экран */
+    function progress()
+    {
+        const rect = scene.getBoundingClientRect();
+
+        if (rect.top > 1)
+            return -1;
+
+        const distance = rect.height - window.innerHeight;
+
+        if (distance <= 0)
+            return 1;
+
+        return Math.min(1, Math.max(0, -rect.top / distance));
+    }
+
+    function render()
+    {
+        const p = progress();
+        const index = p < 0 ? -1 : Math.min(TOTAL - 1, Math.floor(p * TOTAL));
+
+        if (index === current)
+            return;
+
+        if (index > current) {
+            for (let i = current + 1; i <= index; i++)
+                show(items[i]);
+        }
+        else {
+            for (let i = current; i > index; i--)
+                hide(items[i]);
+        }
+
+        current = index;
+    }
+
+    /* Начальное состояние — всё скрыто */
+    items.forEach(function (item) {
+        gsap.set(item.el, item.from);
+        gsap.set(item.el, { opacity: 0 });
+        stopCounter(item);
+    });
+
+    window.addEventListener('scroll', render, { passive: true });
+    window.addEventListener('resize', render);
+    render();
+}
+
+/* Слайдер hero инициализируется после load, а не по DOMContentLoaded:
+   OwlCarousel запоминает ширину элементов при старте, и если шрифты или
+   скроллбар ещё не устоялись, слайды остаются уже ширины страницы.
+   Стрелки лежат вне карусели, поэтому управляем ими вручную. */
+function InitHeroSlider()
+{
+    const $slider = $('.hero-slider');
+
+    if (!$slider.length)
+        return;
+
+    const slidesCount = $slider.children().length;
+
+    $slider.owlCarousel({
+        items: 1,
+        loop: slidesCount > 1,
+        dots: true,
+        nav: false,
+        autoplay: slidesCount > 1,
+        autoplayTimeout: 7000,
+        autoplaySpeed: 700,
+        smartSpeed: 700,
+        autoplayHoverPause: true
+    });
+
+    $('.hero-arrow-prev').on('click', function () {
+        $slider.trigger('prev.owl.carousel');
+    });
+
+    $('.hero-arrow-next').on('click', function () {
+        $slider.trigger('next.owl.carousel');
+    });
+
 }
 
 function InitOwlCarousel()
 {
-    $('.owl-carousel').owlCarousel({
+    $('.owl-carousel:not(.hero-slider)').owlCarousel({
         items: 1,
         autoHeight: true,
         loop: true,
