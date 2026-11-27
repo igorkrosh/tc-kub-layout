@@ -1,71 +1,37 @@
 extends @src/layouts/default
 
 block content
-    section.docs-content
-        .container 
-            h1 Webpack Layout Template
-            p A flexible and functional template for laying out web pages using Webpack. This template is designed for layout designers and frontend developers, providing a ready-made configuration for working with PUG, SCSS, automatic font include, as well as popular tools and libraries for creating modern interfaces. Includes ready-made solutions for sliders, tabs, anchor links, input masks, and lightbox.
-            h2 Examples 
-            h3 Using the lightbox
-            pre 
-                |a.lightbox(href="@assets/images/image.jpg")
-                |    img(src="@assets/images/image.jpg")
-            a.lightbox(href="@assets/images/image.jpg")
-                img(src="@assets/images/image.jpg" style="max-width: 400px")
-            h3 Using input masks
-            pre 
-                |input.phone
-            input.phone(name="phone" placeholder="Your phone")
-            h3 Anchor links
-            pre 
-                |a(anchor="footer") Go to footer
-            a(anchor="footer") Go to footer
-            h3 Tabs
-            pre 
-                |.btn-wrapper
-                |    button.btn-tab(target="tab-1").active tab1
-                |    button.btn-tab(target="tab-2") tab2
-                |.tab-viewer
-                |    .tab.active(tab-name="tab-1")
-                |        h3 tab1
-                |    .tab(tab-name="tab-2")
-                |        h3 tab2
-            .btn-wrapper
-                button.btn-tab(target="tab-1").active tab1
-                button.btn-tab(target="tab-2") tab2
-            .tab-viewer
-                .tab.active(tab-name="tab-1")
-                    h3 tab1
-                .tab(tab-name="tab-2")
-                    h3 tab2
-            h3 Slider 
-            pre 
-                |.owl-carousel 
-                |    img(src="@assets/images/image.jpg")
-                |    img(src="@assets/images/image.jpg")
-                |    img(src="@assets/images/image.jpg")
-                |    img(src="@assets/images/image.jpg")
-            pre 
-                |$('.owl-carousel').owlCarousel({
-                |    items: 1,
-                |    autoHeight: true,
-                |    loop: true,
-                |    autoplay: true,
-                |    autoplayTimeout: 3000,
-                |    autoplaySpeed: 1000
-                |})
-            .owl-carousel 
-                img(src="@assets/images/image.jpg")
-                img(src="@assets/images/image.jpg")
-                img(src="@assets/images/image.jpg")
-                img(src="@assets/images/image.jpg")
-            h3 Modals 
-            pre
-                |.modal#ex1
-                |    p Modal text
-                |    a(href="" rel="modal:close") Close
-                |a(href="#ex1" rel="modal:open") Open Modal
-            .modal#ex1
-                p Modal text
-                a(href="" rel="modal:close") Close
-            a(href="#ex1" rel="modal:open") Open Modal
+    -
+        const weights = [
+            { value: 100, name: 'Thin' },
+            { value: 200, name: 'UltraLight' },
+            { value: 300, name: 'Light' },
+            { value: 400, name: 'Regular' },
+            { value: 500, name: 'Medium' },
+            { value: 600, name: 'SemiBold' },
+            { value: 700, name: 'Bold' },
+            { value: 800, name: 'ExtraBold' },
+            { value: 900, name: 'Black' },
+            { value: 950, name: 'Heavy' },
+        ];
+
+    section.font-demo
+        .container
+            h1.font-demo__title Gilroy подключён
+            p.font-demo__lead Десять начертаний в двух стилях. Фразы взяты из макета, чтобы удобно было сверять с превью.
+
+            .weights
+                each item in weights
+                    .weight-row
+                        .weight-row__meta
+                            span.weight-row__num= item.value
+                            span.weight-row__name= item.name
+                        .weight-row__sample(style='font-weight: ' + item.value) Новые впечатления каждый день
+
+            .italic-demo
+                .italic-demo__row Шоппинг, встречи, рестораны и отдых
+                .italic-demo__row(style='font-weight: 600') Двойная выгода — покупай больше
+
+            .display-demo
+                .display-demo__huge 100+
+                .display-demo__accent НАЗЕМНАЯ ПАРКОВКА
