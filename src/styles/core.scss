@@ -42,7 +42,9 @@ button, a
 .container
 {
     width: 100%;
-    max-width: 1440px;
+    /* 1200 контента + по 15px бортика с каждой стороны — так ширина колонки
+       совпадает с макетом ТЦ «Куб» (x = 360…1560 при ширине 1920) */
+    max-width: 1230px;
     padding: 0 15px;
     margin-left: auto;
     margin-right: auto;
