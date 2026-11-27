@@ -1,3 +1,31 @@
-header
+header.header
     .container
-        //- Шапка ТЦ «Куб»
+        .header-top
+            a.header-logo(href="#")
+                img(src="@assets/images/header/logo.png" alt="Торговый центр «Куб»" width="222" height="54")
+            .header-info
+                .header-item
+                    img.header-icon(src="@assets/images/header/icon-clock.png" alt="" width="23" height="23")
+                    span 10:00 - 22:00
+                a.header-item(href="#")
+                    img.header-icon(src="@assets/images/header/icon-pin.png" alt="" width="19" height="24")
+                    span Как добраться
+                a.header-item(href="#")
+                    img.header-icon(src="@assets/images/header/icon-map.png" alt="" width="24" height="24")
+                    span Карта ТРЦ
+            .header-social
+                a.header-social-item(href="https://vk.com" target="_blank" rel="noopener noreferrer")
+                    img(src="@assets/images/header/icon-vk.png" alt="VK" width="31" height="33")
+                    span VK
+                a.header-social-item(href="https://max.ru" target="_blank" rel="noopener noreferrer")
+                    img(src="@assets/images/header/icon-max.png" alt="MAX" width="31" height="31")
+                    span MAX
+            form.header-search(action="#" method="get" role="search")
+                img.header-icon(src="@assets/images/header/icon-search.png" alt="" width="21" height="21")
+                input.header-search-input(type="search" name="q" placeholder="Поиск...")
+        nav.header-menu
+            a.header-menu-link(href="#") Магазины
+            a.header-menu-link(href="#") Услуги
+            a.header-menu-link(href="#") Акции и новости
+            a.header-menu-link(href="#") Арендаторам
+            a.header-menu-link(href="#") О нас

@@ -4,6 +4,257 @@
 
 body
 {
+    margin: 0;
+    background: #fff;
     font-family: $font-family-base;
     color: $color-text;
+}
+
+/* Шапка */
+
+.header
+{
+    padding: 38px 0 31px;
+    background: #fff;
+
+    .header-top
+    {
+        display: flex;
+        align-items: center;
+        height: 61px;
+    }
+
+    .header-logo
+    {
+        flex: none;
+        align-self: flex-start;
+        margin-right: 103px;
+        line-height: 0;
+
+        img
+        {
+            display: block;
+        }
+    }
+
+    .header-info
+    {
+        display: flex;
+        gap: 50px;
+    }
+
+    .header-item
+    {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+    }
+
+    .header-icon
+    {
+        display: block;
+        flex: none;
+    }
+
+    .header-social
+    {
+        display: flex;
+        gap: 28px;
+        margin-left: 75px;
+    }
+
+    .header-social-item
+    {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+
+        img
+        {
+            display: block;
+            flex: none;
+        }
+    }
+
+    .header-search
+    {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 151px;
+        min-width: 0;
+        margin-left: auto;
+
+        /* Линия идёт псевдоэлементом, чтобы не увеличивать высоту блока
+           и не сбивать вертикальное центрирование строки */
+        &::after
+        {
+            content: '';
+            position: absolute;
+            right: 0;
+            bottom: -2px;
+            left: 0;
+            height: 1px;
+            background: $color-line;
+        }
+    }
+
+    .header-search-input
+    {
+        width: 100%;
+        min-width: 0;
+        height: 18px;
+        padding: 0;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 18px;
+        color: $color-text;
+        background: none;
+        border: none;
+        outline: none;
+
+        &::placeholder
+        {
+            color: $color-text;
+            opacity: 1;
+        }
+    }
+
+    .header-menu
+    {
+        display: flex;
+        gap: 78px;
+        margin-top: 35px;
+    }
+
+    .header-menu-link
+    {
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        transition: color .2s;
+
+        &:hover
+        {
+            color: $color-accent;
+        }
+    }
+
+    /* Адаптив. Мобильного макета нет — это запасная раскладка,
+       чтобы шапка не ломалась. Уточняется, когда появится дизайн. */
+
+    @media(max-width: 1200px)
+    {
+        .header-info
+        {
+            display: none;
+        }
+    }
+
+    @media(max-width: 992px)
+    {
+        .header-top
+        {
+            height: auto;
+            min-height: 54px;
+            gap: 20px;
+        }
+
+        .header-logo
+        {
+            align-self: center;
+            margin-right: 0;
+        }
+
+        .header-social
+        {
+            margin-left: auto;
+        }
+
+        .header-search
+        {
+            margin-left: 0;
+        }
+
+        .header-menu
+        {
+            gap: 32px;
+            margin-top: 28px;
+            padding-bottom: 4px;
+            overflow-x: auto;
+        }
+
+        .header-menu-link
+        {
+            font-size: 16px;
+        }
+    }
+
+    @media(max-width: 768px)
+    {
+        .header-social-item span
+        {
+            display: none;
+        }
+
+        .header-search
+        {
+            width: 110px;
+        }
+    }
+
+    @media(max-width: 576px)
+    {
+        .header-top
+        {
+            display: block;
+        }
+
+        .header-logo
+        {
+            display: inline-block;
+            margin-right: 0;
+        }
+
+        .header-social
+        {
+            display: none;
+        }
+
+        .header-search
+        {
+            width: 100%;
+            margin: 14px 0 0;
+        }
+
+        .header-menu
+        {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 20px;
+            margin-top: 20px;
+        }
+
+        .header-menu-link
+        {
+            font-size: 14px;
+            white-space: normal;
+        }
+
+        &
+        {
+            padding: 20px 0 16px;
+        }
+    }
 }
