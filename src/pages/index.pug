@@ -1,37 +1,5 @@
 extends @src/layouts/default
 
+//- Вёрстка главной страницы ТЦ «Куб» по макету .design/Главная.psd
+//- Секции: шапка, hero-слайдер, «Куб в цифрах», категории, промо, подвал
 block content
-    -
-        const weights = [
-            { value: 100, name: 'Thin' },
-            { value: 200, name: 'UltraLight' },
-            { value: 300, name: 'Light' },
-            { value: 400, name: 'Regular' },
-            { value: 500, name: 'Medium' },
-            { value: 600, name: 'SemiBold' },
-            { value: 700, name: 'Bold' },
-            { value: 800, name: 'ExtraBold' },
-            { value: 900, name: 'Black' },
-            { value: 950, name: 'Heavy' },
-        ];
-
-    section.font-demo
-        .container
-            h1.font-demo__title Gilroy подключён
-            p.font-demo__lead Десять начертаний в двух стилях. Фразы взяты из макета, чтобы удобно было сверять с превью.
-
-            .weights
-                each item in weights
-                    .weight-row
-                        .weight-row__meta
-                            span.weight-row__num= item.value
-                            span.weight-row__name= item.name
-                        .weight-row__sample(style='font-weight: ' + item.value) Новые впечатления каждый день
-
-            .italic-demo
-                .italic-demo__row Шоппинг, встречи, рестораны и отдых
-                .italic-demo__row(style='font-weight: 600') Двойная выгода — покупай больше
-
-            .display-demo
-                .display-demo__huge 100+
-                .display-demo__accent НАЗЕМНАЯ ПАРКОВКА
