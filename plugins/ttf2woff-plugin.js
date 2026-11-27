@@ -44,36 +44,53 @@ class Ttf2WoffPlugin
         if (!fs.existsSync(outputPath))
             fs.mkdirSync(outputPath);
 
-        if (!fontWoffExist)
+        if (!fontWoffExist || !fontWoff2Exist)
         {
             const content = fs.readFileSync(fontFile);
-            fs.writeFileSync(fontWoffPath, ttf2woff(content));
-        }
 
-        if (!fontWoff2Exist)
-            fs.writeFileSync(fontWoff2Path, ttf2woff2(fontFile));
+            if (!fontWoffExist)
+                fs.writeFileSync(fontWoffPath, ttf2woff(content));
+
+            // ttf2woff2 принимает буфер с содержимым шрифта, а не путь к файлу.
+            // При передаче строки он молча возвращает повреждённый WOFF2 на ~1 КБ,
+            // который начинается нулями вместо сигнатуры wOF2.
+            if (!fontWoff2Exist)
+                fs.writeFileSync(fontWoff2Path, ttf2woff2(content));
+        }
 
         const filenameLower = filename.toLowerCase();
 
-        let weight = 400;
-        let style = filenameLower.includes('italic') ? 'italic' : 'regular';
+        // font-style принимает только normal / italic / oblique.
+        // Раньше сюда писалось "regular" — невалидное значение, которое браузер
+        // отбрасывал, из-за чего у всех некурсивных начертаний стиль не задавался.
+        let style = filenameLower.includes('italic') ? 'italic' : 'normal';
 
-        if (filenameLower.includes('thin'))
-            weight = 100;
-        if (filenameLower.includes('extralight'))
-            weight = 200;
-        if (filenameLower.includes('light'))
-            weight = 300;
-        if (filenameLower.includes('medium'))
-            weight = 500;
-        if (filenameLower.includes('semibold'))
-            weight = 600;
-        if (filenameLower.includes('bold'))
-            weight = 700;
-        if (filenameLower.includes('extrabold'))
-            weight = 800;
-        if (filenameLower.includes('black'))
-            weight = 900;
+        // Проверки идут от самых специфичных к самым общим, с остановкой на первом
+        // совпадении. Раньше это был набор независимых if, и общие ключевые слова
+        // перезаписывали вес: SemiBold получал 700 (в имени есть bold),
+        // UltraLight — 300 (в имени есть light), Heavy не распознавался вообще.
+        const weights = [
+            ['heavy', 950],
+            ['black', 900],
+            ['extrabold', 800],
+            ['semibold', 600],
+            ['bold', 700],
+            ['medium', 500],
+            ['ultralight', 200],
+            ['light', 300],
+            ['thin', 100],
+        ];
+
+        let weight = 400;
+
+        for (const [keyword, value] of weights)
+        {
+            if (filenameLower.includes(keyword))
+            {
+                weight = value;
+                break;
+            }
+        }
 
         return {
             fontFamily: dirName,
