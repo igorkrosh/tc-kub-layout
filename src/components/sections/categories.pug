@@ -1,0 +1,41 @@
+-
+    const categories = [
+        { name: 'Женская одежда', icon: 'women', image: 'category-women.jpg' },
+        { name: 'Мужская одежда', icon: 'men', image: 'category-men.jpg' },
+        { name: 'Обувь', icon: 'shoes', image: 'category-shoes.jpg' },
+        { name: 'Детская одежда и товары', icon: 'kids', image: 'category-kids.jpg' },
+        { name: 'Нижнее бельё', icon: 'lingerie', image: 'category-lingerie.jpg' },
+        { name: 'Верхняя одежда / головные уборы', icon: 'outerwear', image: 'category-outerwear.jpg' },
+    ];
+
+//- Категории магазинов: список слева, картинки справа.
+//- Все картинки лежат в HTML сразу и меняются только классом видимости —
+//- так страницу можно целиком сгенерировать из админки, без JS-подстановки путей.
+section.categories
+    .container
+        .categories-row
+            .categories-col
+                .categories-list
+                    each item, i in categories
+                        a.categories-item(
+                            href="#"
+                            class=(i === 0 ? 'is-active' : '')
+                            data-category=item.icon
+                        )
+                            span.categories-icon
+                                img.categories-icon-img(src='@assets/images/categories/icon-' + item.icon + '.png' alt='')
+                            span.categories-name= item.name
+                            span.categories-arrow
+                                svg(width="18" height="16" viewBox="0 0 18 16" fill="none" aria-hidden="true")
+                                    path(d="M1 8h15M10.5 2.5 16 8l-5.5 5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round")
+
+                a.categories-btn(href="#") Смотреть все магазины
+
+            .categories-media
+                each item, i in categories
+                    img.categories-image(
+                        class=(i === 0 ? 'is-visible' : '')
+                        src='@assets/images/categories/' + item.image
+                        alt=item.name
+                        data-category=item.icon
+                    )

@@ -4,6 +4,7 @@ $(window).on('load', InitHeroSlider);
 function Core()
 {
     InitNumbersMotion();
+    InitCategories();
     InitOwlCarousel();
 }
 
@@ -219,6 +220,42 @@ function InitNumbersMotion()
     render();
 }
 
+/* Категории: при наведении строка становится активной, а картинка справа
+   меняется на свою. Пока у всех категорий один файл-заглушка — админ
+   заменит картинки, а путь пропишется в data-image. */
+function InitCategories()
+{
+    const items = document.querySelectorAll('.categories-item');
+    const layers = document.querySelectorAll('.categories-image');
+
+    if (!items.length || !layers.length)
+        return;
+
+    /* Связка по data-category: строке и картинке с одинаковым значением
+       достаётся класс активности. Порядок в разметке не важен, поэтому
+       списки можно выводить из админки как угодно. */
+    function activate(category)
+    {
+        if (!category)
+            return;
+
+        items.forEach(function (item) {
+            item.classList.toggle('is-active', item.dataset.category === category);
+        });
+
+        layers.forEach(function (layer) {
+            layer.classList.toggle('is-visible', layer.dataset.category === category);
+        });
+    }
+
+    items.forEach(function (item) {
+        item.addEventListener('mouseenter', function () {
+            activate(item.dataset.category);
+        });
+    });
+
+    // выбор остаётся на последней наведённой категории
+}
 /* Слайдер hero инициализируется после load, а не по DOMContentLoaded:
    OwlCarousel запоминает ширину элементов при старте, и если шрифты или
    скроллбар ещё не устоялись, слайды остаются уже ширины страницы.
