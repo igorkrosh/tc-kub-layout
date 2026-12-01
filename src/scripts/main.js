@@ -1,5 +1,6 @@
 $(document).ready(Core);
 $(window).on('load', InitHeroSlider);
+$(window).on('load', InitPromoSlider);
 
 function Core()
 {
@@ -291,9 +292,32 @@ function InitHeroSlider()
 
 }
 
+/* Промо «Двойная выгода» — карусель без стрелок, листается точками.
+   Шаг автопрокрутки больше, чем у hero: слайд несёт много текста. */
+function InitPromoSlider()
+{
+    const $slider = $('.promo-slider');
+
+    if (!$slider.length)
+        return;
+
+    const slidesCount = $slider.children().length;
+
+    $slider.owlCarousel({
+        items: 1,
+        loop: slidesCount > 1,
+        dots: true,
+        nav: false,
+        autoplay: slidesCount > 1,
+        autoplayTimeout: 7000,
+        autoplaySpeed: 700,
+        smartSpeed: 700,
+        autoplayHoverPause: true
+    });
+}
 function InitOwlCarousel()
 {
-    $('.owl-carousel:not(.hero-slider)').owlCarousel({
+    $('.owl-carousel:not(.hero-slider):not(.promo-slider)').owlCarousel({
         items: 1,
         autoHeight: true,
         loop: true,

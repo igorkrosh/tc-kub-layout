@@ -1,0 +1,22 @@
+-
+    //- Пока один макет слайда: пять копий, чтобы карусель и точки работали.
+    //- Заменить на реальные слайды, когда появится контент.
+    //- Картинка слайда — готовый фон 1920×750: фото, маска и декор уже внутри неё.
+    const promoSlide = {
+        image: 'promo-bg.jpg',
+        title: 'двойная выгода',
+        text: 'Покупай больше - выигрывай призы!',
+        link: '#',
+    };
+    const promoSlides = [promoSlide, promoSlide, promoSlide, promoSlide, promoSlide];
+
+section.promo
+    .owl-carousel.promo-slider
+        each slide in promoSlides
+            .promo-slide
+                img.promo-slide-img(src='@assets/images/promo/' + slide.image alt='')
+                .container
+                    .promo-slide-content
+                        h2.promo-slide-title= slide.title
+                        p.promo-slide-text= slide.text
+                        a.promo-slide-btn(href=slide.link) Подробности
