@@ -1134,3 +1134,289 @@ body
         margin-left: 0;
     }
 }
+
+/* Подвал: три колонки на светлом фоне, декор из контуров кубов справа.
+   Высота 421, колонки 300 / 208 / 268, отступы сняты из макета. */
+.footer
+{
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 15px;
+    background: #eff4f7;
+    color: $color-text;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.footer .container
+{
+    position: relative;
+    z-index: 1;
+}
+
+.footer-top
+{
+    display: flex;
+    align-items: flex-start;
+    padding-top: 52px;
+}
+
+.footer-left
+{
+    flex: none;
+    width: 300px;
+}
+
+.footer-right
+{
+    flex: none;
+    width: 268px;
+    margin: -18px 0 0 200px;
+}
+
+.footer-logo
+{
+    display: block;
+    width: 301px;
+
+    img
+    {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.footer-contact
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.footer-address
+{
+    margin-top: 39px;
+}
+
+.footer-time
+{
+    margin-top: 13px;
+}
+
+.footer-contact-icon
+{
+    flex: none;
+    display: block;
+}
+
+.footer-contact-text
+{
+    margin: 0;
+}
+
+.footer-line
+{
+    height: 1px;
+    background: #d6d6d6;
+}
+
+.footer-line-address
+{
+    margin-top: 10px;
+}
+
+.footer-line-time
+{
+    margin-top: 14px;
+}
+
+.footer-line-phone
+{
+    margin-top: 23px;
+}
+
+.footer-line-copy
+{
+    margin-top: 20px;
+}
+
+.footer-social
+{
+    margin-top: 21px;
+}
+
+.footer-social-title
+{
+    margin: 0;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.footer-social-list
+{
+    display: flex;
+    gap: 18px;
+    margin-top: 7px;
+}
+
+.footer-social-link
+{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: $color-text;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.footer-social-icon
+{
+    display: block;
+}
+
+.footer-menu
+{
+    flex: none;
+    width: 208px;
+    margin: -11px 0 0 224px;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-menu-item
+{
+    border-bottom: 1px solid #d6d6d6;
+
+    &:last-child
+    {
+        border-bottom: none;
+    }
+}
+
+.footer-menu-link
+{
+    display: block;
+    color: $color-text;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 41px;
+    text-decoration: none;
+}
+
+.footer-phone
+{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: $color-text;
+    text-decoration: none;
+}
+
+.footer-phone-icon
+{
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    background: #e5eeff;
+    border-radius: 50%;
+}
+
+.footer-phone-number
+{
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 26px;
+    white-space: nowrap;
+}
+
+.footer-copy
+{
+    margin: 32px 0 0;
+    font-size: 11px;
+    line-height: 16px;
+}
+
+.footer-dev
+{
+    margin: 29px 0 0;
+    font-weight: 700;
+    line-height: 20px;
+}
+
+.footer-dev-link
+{
+    color: $color-accent;
+    text-decoration: none;
+}
+
+.footer-bottom
+{
+    margin-top: 19px;
+    border-top: 1px solid #d6d6d6;
+    padding-top: 18px;
+}
+
+.footer-policy
+{
+    color: $color-text;
+    font-weight: 700;
+    line-height: 20px;
+    text-decoration: none;
+}
+
+.footer-decor
+{
+    position: absolute;
+    top: 165px;
+    right: 0;
+    display: block;
+    pointer-events: none;
+}
+
+@media (max-width: 1200px)
+{
+    .footer-left
+    {
+        width: 280px;
+    }
+
+    .footer-menu
+    {
+        margin-left: 60px;
+    }
+
+    .footer-right
+    {
+        width: 240px;
+        margin-left: 40px;
+    }
+
+    .footer-phone-number
+    {
+        font-size: 22px;
+    }
+
+    .footer-decor
+    {
+        display: none;
+    }
+}
+
+@media (max-width: 992px)
+{
+    .footer-top
+    {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .footer-menu,
+    .footer-right
+    {
+        margin-left: 0;
+    }
+}

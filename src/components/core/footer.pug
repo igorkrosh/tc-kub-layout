@@ -1,3 +1,67 @@
-footer
+-
+    const footerMenu = ['Главная', 'Магазины', 'Услуги', 'Акции и Новости', 'Арендаторам', 'О нас', 'Бизнес-центр Куб'];
+
+footer.footer
     .container
-        //- Подвал ТЦ «Куб»
+        .footer-top
+            .footer-left
+                a.footer-logo(href="#")
+                    img(src='@assets/images/footer/logo.png' width="301" height="74" alt="Торговый центр Куб")
+
+                .footer-contact.footer-address
+                    img.footer-contact-icon(src='@assets/images/footer/icon-pin.png' width="22" height="26" alt="")
+                    p.footer-contact-text
+                        | г. Нижний Новгород
+                        br
+                        | ул. Полтавская, 30
+
+                .footer-line.footer-line-address
+
+                .footer-contact.footer-time
+                    img.footer-contact-icon(src='@assets/images/footer/icon-clock.png' width="25" height="25" alt="")
+                    p.footer-contact-text Ежедневно: 9:00 – 20:00
+
+                .footer-line.footer-line-time
+
+                .footer-social
+                    p.footer-social-title Мы в соц. сетях:
+                    .footer-social-list
+                        a.footer-social-link(href="#")
+                            img.footer-social-icon(src='@assets/images/footer/icon-vk.png' width="33" height="35" alt="")
+                            span.footer-social-name VK
+                        a.footer-social-link(href="#")
+                            img.footer-social-icon(src='@assets/images/footer/icon-max.png' width="33" height="34" alt="")
+                            span.footer-social-name MAX
+
+            ul.footer-menu
+                each item in footerMenu
+                    li.footer-menu-item
+                        a.footer-menu-link(href="#")= item
+
+            .footer-right
+                a.footer-phone(href="tel:+78312810100")
+                    span.footer-phone-icon
+                        img(src='@assets/images/footer/icon-phone.png' width="24" height="24" alt="")
+                    span.footer-phone-number 8 (831) 281 01 00
+
+                .footer-line.footer-line-phone
+
+                p.footer-copy
+                    | Copyright 2027 - все права защищены.
+                    br
+                    | Копирование информации без указания
+                    br
+                    | источника запрещено
+
+                .footer-line.footer-line-copy
+
+                p.footer-dev
+                    | Разработка сайта -
+                    |
+                    a.footer-dev-link(href="#") Salut Promo
+
+    .footer-bottom
+        .container
+            a.footer-policy(href="#") Политика конфиденциальности
+
+    img.footer-decor(src='@assets/images/footer/decor.png' width="368" height="256" alt='')
