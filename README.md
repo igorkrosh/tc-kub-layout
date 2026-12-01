@@ -1,197 +1,146 @@
-| [Webpack-шаблон для верстки (RU)](./README_RU.md) | [Webpack Layout Template (EN)](./README.md) |
+# Сайт ТЦ «Куб»
 
-# Webpack Layout Template
+Многостраничный сайт торгового центра на шаблоне `webpack-layout-template`
+(Pug + SCSS + Webpack 5).
 
-A flexible and functional template for laying out web pages using Webpack. This template is designed for layout designers and frontend developers, providing a ready-made configuration for working with PUG, SCSS, automatic font include, as well as popular tools and libraries for creating modern interfaces. Includes ready-made solutions for sliders, tabs, anchor links, input masks, and lightbox.
+**Это не лендинг: страниц несколько, сейчас свёрстана одна — главная.** На ней шапка
+с меню и поиском, hero-слайдер, скролл-сцена с цифрами, категории магазинов
+с переключением фото, промо-слайдер и подвал. Остальные страницы (магазины, услуги,
+акции, арендаторам, о центре) будут добавляться в `src/pages/` — каждая станет
+отдельным HTML-файлом, каркас и шапка с подвалом уже вынесены в layout.
 
-## Features
+Сборка, шрифты и ассеты описаны ниже — этого достаточно, чтобы поднять проект
+и начать правки. Более подробная памятка со всеми найденными граблями лежит
+в [AGENTS.md](./AGENTS.md).
 
-- PUG support for generating HTML templates
-- SCSS processing with automatic compilation to CSS
-- Automatic font include
-- Building files into HTML, CSS, and JavaScript
-- Built-in OwlCarousel slider for creating carousels
-- Anchor links with smooth scrolling to page sections
-- Built-in tabs for switching content
-- jQuery connected for simplifying DOM work
-- Input masks for forms (e.g., for phones or dates)
-- Lightbox for displaying images
+## Требования
 
-## Installation
+- **Node.js 24** (проверено на 24.21.0 и npm 12.1.0)
+- Макет `.design/Главная.psd` — только на диске, в репозиторий не попадает (80 МБ)
 
-1. Clone the repository:
-    ```bash
-    git clone https://github.com/igorkrosh/webpack-layout-template.git
-    ```
-2. Navigate to the project directory:
-    ```bash
-    cd webpack-layout-template
-    ```
-3. Install dependencies:
-    ```bash
-    npm install
-    ```
+## Установка
 
-## Usage
-
-- **Development mode**. Start the development server with hot reloading:
-    ```bash
-    npm run dev
-    ```
-    The browser will automatically open `http://localhost:9000`
-
-- **Production**. Build the project for production:
-    ```bash
-    npm run build
-    ```
-    The built project will be placed in the `dist/` folder.
-
-## Features
-
-- **Automatic font include**
-
-    Place .ttf font files in the path `assets/fonts/{fontName}/` and run the project build command:
-    ```bash
-    npm run build
-    ```
-    During the project build, Webpack will check for the presence of the `src/styles/fonts.scss` file. If the file is missing or its content is empty, the font import process from the `assets/fonts/` folder will start. Each folder is considered a separate font family, and the folder name will be used in `font-family`. Font files are checked for weight indicators in the name (`thin`, `extralight`, `light`, `medium`, `semibold`, `bold`, `extrabold`, `black`); if no weight indicator is found, the default value `font-weight: 400` will be assigned. Similarly, the presence of `italic` in the file name is checked for style.
-
-    Such a structure will produce the following content in the `fonts.scss` file:
-    ```
-    assets/
-    └── fonts/
-        ├── foo/
-        │   └── Foo-Bold.ttf
-        └── bar/
-            └── Bar-Light-Italic.ttf
-    ```
-
-    ```scss
-    @mixin FontFace($fontFamily, $fileName, $weight, $style)
-    {
-        @font-face {
-            font-family: $fontFamily;
-            font-display: swap;
-            src: url("#{$fileName}.woff") format("woff"), url("#{$fileName}.woff2") format("woff2");
-            font-weight: #{$weight};
-            font-style: #{$style};
-        }
-    }
-
-    @include FontFace("Foo", "@assets/fonts/converted/Foo/Foo-Bold", "700", "regular");
-    @include FontFace("Bar", "@assets/fonts/converted/Bar/Bar-Light-Italic", "300", "italic");
-    ```
-
-    **Rebuilding fonts.scss does not occur for optimization purposes. To rebuild, delete the fonts.scss file**
-
-- **Using the lightbox**
-    
-    Automatically used for all `a.lightbox` and the content of the `href` attribute is displayed in the lightbox
-    ```pug
-    a.lightbox(href="@assets/images/image.jpg")
-    ```
-
-- **Using input masks**
-
-    Currently, there is one automatic mask for `input.phone` in the format `+7(000) 000-00-00`. Mask settings can be found in `src/scripts/bundle.js` and you can create your own similarly : ([link to jQuery Mask Plugin](https://igorescobar.github.io/jQuery-Mask-Plugin/)): 
-
-    ```js
-    function InitMaskPlugin()
-    {
-        $('input.phone').mask('+7(000) 000-00-00')
-    }
-    ```
-- **Anchor links**
-
-    Anchor links are created by adding the `anchor` attribute to the HTML element with a query selector to the element to scroll to
-
-    ```pug
-    a(href="#" anchor="section.docs-content") Docs
-    ```
-
-- **Tabs**
-
-    The tab structure looks like this:
-
-    ```pug
-    .tab-viewer
-        .tab.active(tab-name="tab-1")
-            h3 tab1
-        .tab(tab-name="tab-2")
-            h3 tab2
-    ```
-
-    - `.tab-viewer` - Required wrapper for all `.tabs`
-
-    - `.tabs` - Contains tab content. The `tab-name` attribute is required and used for switching tabs
-
-    To switch between tabs, use `.btn-tab`: 
-
-    ```pug
-    .btn-wrapper
-        button.btn-tab(target="tab-1").active tab1
-        button.btn-tab(target="tab-2") tab2
-    ```
-
-    `.btn-tab` must contain the `target` attribute with the tab name `tab-name` it leads to
-
-    When switching tabs, the `.active` class is automatically applied to the button and tab
-- **Slider**
-
-    OwlCarousel is used as a slider. Examples of its use can be found in the [docs](https://owlcarousel2.github.io/OwlCarousel2/)
-- **Modals**
-
-    Modal windows work using the [jQuery Modal](https://www.jquerymodal.com/) plugin
-
-## Project Structure
-
-```
-webpack-layout-template/
-├── assets/                     # Asset files
-│   └── fonts/                  # Fonts
-│       └── сonverted/          # Fonts converted to WOFF
-├── dist/                       # Built project
-├── plugins/                    # Custom Webpack plugins used in the project
-├── src/                        # Project source files
-│   ├── components/             # PUG files
-│   │   └── core/               # Base PUG files (header, footer, etc.)
-│   ├── layouts/                # Page templates
-│   │   └── default.pug         # Default page template
-│   ├── pages/                  # Site pages
-│   ├── scripts/                # JavaScript files
-│   │   ├── bundle.js           # Bundle file with all libraries
-│   │   └── index.js            # Main JavaScript entry point
-│   ├── styles/                 # SCSS files
-│   │   ├── animations.scss     # File for storing animations
-│   │   ├── bundle.scss         # Bundle file with animation styles, fonts, variables, base styles, and connected package styles
-│   │   ├── core.scss           # Project base styles
-│   │   ├── fonts.scss          # Styles for included fonts
-│   │   ├── response.scss       # Responsive styles
-│   │   ├── style.scss          # Main styles file
-│   │   └── variables.scss      # Style variables
-└── webpack.config.js           # Webpack configuration
+```bash
+npm ci
 ```
 
-## Used Libraries
+**Именно `npm ci`, а не `npm install`.** `install` игнорирует `package-lock.json` в части
+webpack и ставит 5.113 вместо зафиксированной 5.96.1. На новых версиях сборка падает
+с `Cannot find module 'webpack/lib/Cache'` — в 5.113 этот модуль убрали, а зависимость
+`pug-plugin` его всё ещё требует. Если в `node_modules` оказался webpack ≥ 5.100,
+переустановите через `npm ci`.
 
-- **[OwlCarousel](https://owlcarousel2.github.io/OwlCarousel2/)** - For creating responsive sliders.
-- **[jQuery](https://jquery.com/)** - For simplifying DOM work and plugin support.
-- **[jQuery Mask Plugin](https://igorescobar.github.io/jQuery-Mask-Plugin/)** - For formatting input fields (e.g., phone numbers).
-- **[Simple lightbox](https://dbrekalo.github.io/simpleLightbox/)** - For displaying images.
-- **[jQuery Modal](https://www.jquerymodal.com/)** - For displaying modal windows
+## Команды
 
-## How to Contribute
+| Команда | Что делает |
+|---|---|
+| `npm run dev` | Dev-сервер на `http://localhost:9000` с горячей перезагрузкой. Флаг `-- --no-open` не открывает браузер |
+| `npm run build` | Прод-сборка в `dist/`, около 4 секунд |
 
-Any improvements are welcome! If you want to add new features or fix bugs:
+`dist/` очищается на каждой сборке, ничего не храните внутри.
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature`).
-3. Make changes (`git commit -m 'Added new feature'`).
-4. Push changes to the branch (`git push origin feature/your-feature`).
-5. Open a pull request.
+## Структура
 
-## Contacts
+```
+.design/                  # исходник макета, в git не попадает
+assets/
+  fonts/Gilroy/*.ttf      # исходные шрифты, отсюда идёт конвертация
+  fonts/converted/        # генерируется сборкой, в .gitignore
+  images/header|hero|numbers|categories|promo|footer/
+plugins/                  # три кастомных webpack-плагина
+src/
+  components/core/        # переиспользуемые блоки: header, footer, head, mixin, scripts
+  components/sections/    # секции страниц: hero, numbers, categories, promo
+  layouts/default.pug     # каркас страницы
+  pages/index.pug         # главная; 1 файл в pages/ = 1 страница сайта
+  scripts/bundle.js       # библиотеки и общий инициализатор
+  scripts/main.js         # инициализация блоков
+  styles/style.scss       # вся вёрстка проекта
+  styles/core.scss        # ресет, контейнер, базовые виджеты
+  styles/variables.scss   # токены: шрифт и палитра
+```
 
-If you have questions or suggestions, create an issue in [GitHub Issues](https://github.com/igorkrosh/webpack-layout-template/issues).
+Каждый `.pug` в `src/pages/` становится отдельной HTML-страницей сайта в корне `dist/`. Сейчас там только `index.pug` — главная; новые страницы просто добавляются файлом.
 
-Author: Igor Kroshkin ([igorkrosh](https://github.com/igorkrosh)) 
+Алиасы работают в Pug, SCSS и путях к ассетам: `@src` → `src/`, `@assets` → `assets/`,
+`@node` → `node_modules/`.
+
+## Три плагина сборки
+
+1. **`ttf2woff-plugin.js`** — конвертирует TTF в WOFF и WOFF2, генерирует
+   `src/styles/fonts.scss`. Кэш: если `fonts.scss` не пуст, конвертация не повторяется —
+   после замены шрифтов файл нужно удалить.
+2. **`post-production-plugin.js`** — форматирует итоговые HTML и CSS, а в ссылках
+   `<a href="@assets/...">` заменяет `@assets` на `/assets`.
+3. **`debug-alias-plugin.js`** — печатает список алиасов при сборке, ни на что не влияет.
+
+## Шрифты
+
+Положите `.ttf` в `assets/fonts/<Family>/`, удалите `src/styles/fonts.scss` и соберите
+проект. Имя папки станет `font-family`, а начертание и жирность определяются по имени
+файла: `Gilroy-SemiBold.ttf` → 600, `Gilroy-ExtraBold.ttf` → 800, `Gilroy-Bold.ttf` → 700.
+Таблица весов — в [AGENTS.md](./AGENTS.md).
+
+В проекте подключён **Gilroy** (10 начертаний + курсивы). Семейство в CSS — `"Gilroy"`,
+переменная `$font-family-base` в `variables.scss`.
+
+## Ассеты в разметке
+
+Есть асимметрия, которую легко не заметить:
+
+```pug
+img(src="@assets/images/photo.jpg")         // → dist: assets/images/photo.jpg
+a.lightbox(href="@assets/images/photo.jpg") // → dist: /assets/images/photo.jpg (со слэшем)
+```
+
+`img` обрабатывает `pug-plugin`, а `a[href]` — постобработка через `cheerio`. Разница
+только в ведущем слэше.
+
+## Готовые виджеты
+
+Инициализируются в `bundle.js`, разметка должна соответствовать:
+
+| Виджет | Разметка |
+|---|---|
+| Слайдер | `.owl-carousel` |
+| Табы | `.tab-viewer` > `.tab[tab-name]`, кнопки `button.btn-tab[target]` |
+| Лайтбокс | `a.lightbox(href="@assets/...")` |
+| Модалка | `.modal#id` + `a(href="#id" rel="modal:open")` |
+| Маска телефона | `input.phone` |
+| Якорь | `a(href="#" anchor=".selector")` |
+
+Библиотеки: jQuery, OwlCarousel 2, jQuery Modal, jQuery Mask, Simple Lightbox, GSAP.
+
+## Свёрстанные страницы
+
+### Главная
+
+| Блок | Файлы | Особенность |
+|---|---|---|
+| Шапка | `core/header.pug` | иконки собраны из альфа-канала PSD и залиты брендовым синим |
+| Hero-слайдер | `sections/hero.pug` | пять слайдов, оригинал фото целиком |
+| «Куб в цифрах» | `sections/numbers.pug` | скролл-сцена на 400vh, пошаговая анимация на GSAP |
+| Категории | `sections/categories.pug` | шесть фото в HTML, переключение по `data-category` |
+| «Двойная выгода» | `sections/promo.pug` | карусель, фон — готовая картинка 1920×750 |
+| Подвал | `core/footer.pug` | три колонки, декор из контуров кубов |
+
+Заглушки, которые ждут реальных данных: пять одинаковых слайдов в hero и промо,
+шесть картинок категорий (сейчас собраны из трёх фото макета).
+
+Остальные страницы сайта появятся позже. Шапка и подвал уже лежат в
+`src/components/core/` и подключаются из `src/layouts/default.pug`, так что новая
+страница — это файл в `src/pages/` с `extends` и своим `block content`.
+
+## Соглашения по коду
+
+- Отступ — 4 пробела в `.pug`, `.scss`, `.js`
+- В SCSS открывающая скобка на новой строке (Allman)
+- Классы в `kebab-case`, BEM не используем
+- Цвета и размеры — из `variables.scss`, а не числом в правилах
+- Стили блоков живут в `style.scss`, логика блоков — отдельной функцией в `main.js`
+
+## Коммиты
+
+Формат — Conventional Commits на русском: `<type>(<scope>): <описание>`, где описание —
+краткое страдательное причастие (`добавлено`, `исправлено`, `свёрстан`). Scope —
+`backend`, `frontend`, `infra` или `docs`. Подробные правила — в [AGENTS.md](./AGENTS.md).
