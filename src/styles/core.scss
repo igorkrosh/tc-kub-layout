@@ -50,54 +50,6 @@ button, a
     margin-right: auto;
 }
 
-@media(max-width: 1440px)
-{
-    .container
-    {
-        max-width: 1200px;
-    }
-}
-
-@media(max-width: 1200px)
-{
-    .container
-    {
-        max-width: 1024px;
-    }
-}
-
-@media(max-width: 1024px)
-{
-    .container
-    {
-        max-width: 992px;
-    }
-}
-
-@media(max-width: 992px)
-{
-    .container
-    {
-        max-width: 768px;
-    }
-}
-
-@media(max-width: 768px)
-{
-    .container
-    {
-        max-width: 576px;
-    }
-}
-
-@media(max-width: 576px)
-{
-    .container
-    {
-        max-width: 100%;
-    }
-}
-
 .blocker
 {
     z-index: 100;

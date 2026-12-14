@@ -1,0 +1,831 @@
+// Адаптив проекта. Все @media живут только здесь, чтобы правки под узкие
+// экраны не расползались по style.scss и core.scss.
+//
+// Файл подключается в head.pug ПОСЛЕ style.scss, поэтому правила того же веса
+// перекрывают базовые. Внутри блоки идут от широких к узким: чем уже экран,
+// тем позже стоит блок и тем он главнее. Порядок внутри одного блока —
+// по секциям страницы, как в style.scss.
+//
+// Базой считается макет 1920 (.design/Главная.psd). Первый шаг адаптива —
+// 1440: там контейнер сужается с 1230 до 1200, контент становится 1170 вместо
+// 1200, и всё, что в макете сложено из фиксированных колонок, приходится
+// поджимать. Шаги уже (1200, 992, 768, 576) — заглушки без макета: мобильного
+// дизайна нет, нужно только чтобы ничего не ломалось.
+
+@use '@src/styles/variables' as *;
+
+/* Контейнер: 1200 контента + по 15px бортика */
+
+@media(max-width: 1440px)
+{
+    .container
+    {
+        max-width: 1200px;
+    }
+}
+
+@media(max-width: 1200px)
+{
+    .container
+    {
+        max-width: 1024px;
+    }
+}
+
+@media(max-width: 1024px)
+{
+    .container
+    {
+        max-width: 992px;
+    }
+}
+
+@media(max-width: 992px)
+{
+    .container
+    {
+        max-width: 768px;
+    }
+}
+
+@media(max-width: 768px)
+{
+    .container
+    {
+        max-width: 576px;
+    }
+}
+
+@media(max-width: 576px)
+{
+    .container
+    {
+        max-width: 100%;
+    }
+}
+
+/* Шапка */
+
+/* Фиксация шапки и z-index сцены цифр живут в style.scss: они одинаковы
+   на всех разрешениях (см. комментарии там). Здесь — только то, что
+   от ширины зависит. */
+
+/* Фон шапки — градиент от белого к прозрачному по всей её высоте: тот же
+   приём, что у вуали hero над фото, только градиент живёт в background
+   самой шапки. Белое держится до 53.5% высоты — это конец первой строки
+   (99 из 185 на десктопе, 92 из 171 на 992), дальше оно растворяется,
+   поэтому нижняя кромка шапки не обрывается линией.
+
+   Ниже 993 шапка так выглядит всегда: она сразу лежит поверх контента.
+   Выше 993 наверху страницы шапка прозрачная (под ней белая вуаль hero),
+   и этот фон включается только классом scrolled — его ставит
+   InitHeaderScroll(), когда сцена цифр прокручена. Переключение
+   происходит, пока шапка ещё закрыта сценой, поэтому его не видно. */
+.header
+{
+    background: linear-gradient(180deg, #fff 53.5%, rgba(255, 255, 255, 0));
+}
+
+@media(min-width: 993px)
+{
+    .header:not(.scrolled)
+    {
+        background: none;
+    }
+}
+
+/* Строка меню внутри мобильного меню: до 576 она не нужна — там пункты
+   стоят строкой в шапке, поэтому блок просто скрыт. */
+.header-panel-nav
+{
+    display: none;
+}
+
+/* На 1440 менять нечего: логотип 222 + отступ 103 + контакты 452 + 75 +
+   соцсети 146 + поиск 151 = 1149 из 1170, у поиска остаётся 21px
+   автополя. Тесно, но по макету.
+
+   Селекторы здесь записаны от .header целиком: в style.scss эти правила
+   лежали вложенными в .header и компилировались в `.header .header-info`.
+   Если написать короче (`.header-info`), вес падает с 0,2,0 до 0,1,0 и
+   правило перестаёт перебивать базовое. */
+
+@media(max-width: 1200px)
+{
+    /* Контакты остаются на месте: при 1200 контент 994, а строка целиком
+       (логотип 222 + отступ 103 + контакты 452 + 75 + соцсети 146 + поиск 151)
+       просит 1149. Поджимаются только зазоры и поле поиска, тексты и иконки
+       не трогаем: 222 + 24 + контакты 393 (зазор 50 → 20) + 146 + 28 + 130 = 943
+       из 994. Это же помещается и на 1024 (контент 962) — там остаётся 19px. */
+    .header .header-info
+    {
+        gap: 20px;
+    }
+
+    .header .header-logo
+    {
+        margin-right: 24px;
+    }
+
+    .header .header-social
+    {
+        margin-left: auto;
+    }
+
+    .header .header-search
+    {
+        width: 130px;
+        margin-left: 28px;
+    }
+}
+
+@media(max-width: 992px)
+{
+    /* На 992 шапка вдобавок занимает место в потоке: hero-stage держит
+       padding-top, потому что обёртка стала fixed и высоту потеряла. */
+    .header-holder
+    {
+        height: auto;
+    }
+
+    /* место, которое шапка занимала в потоке */
+    .hero-stage
+    {
+        padding-top: var(--header-h, 171px);
+    }
+
+    /* открытое меню должно быть выше сцены цифр, иначе сцена накроет панель:
+       панель лежит внутри шапки и не может выйти за её z-index. */
+    body.menu-open .header-holder
+    {
+        z-index: 70;
+    }
+
+    /* С открытым меню шапка сплошь белая: её нижняя часть по градиенту
+       прозрачная, и над белой панелью сквозь неё просвечивал бы hero —
+       получался бы шов под строкой меню. */
+    body.menu-open .header
+    {
+        background: #fff;
+    }
+
+    /* position: relative нужен как точка отсчёта для панели, z-index — чтобы
+       меню легло поверх hero (у него z-index 1). Фон — общий градиент,
+       он задан выше для .header. */
+    .header
+    {
+        position: relative;
+        z-index: 40;
+    }
+
+    .header .header-top
+    {
+        height: auto;
+        min-height: 54px;
+        gap: 20px;
+    }
+
+    .header .header-logo
+    {
+        align-self: center;
+        margin-right: 0;
+    }
+
+    .header .btn-menu
+    {
+        display: block;
+        flex: none;
+        margin-left: auto;
+    }
+
+    /* Мобильное меню: полноэкранная панель, которая выезжает слева.
+       Она живёт внутри .header, но при открытии шапка фиксируется сверху
+       (логотип, меню и крестик остаются доступны с любой прокрутки),
+       а панель занимает всё под ней — экран получается целиком белым.
+       --header-h считает InitHeaderMenu(), потому что высота шапки зависит
+       от того, во сколько строк встало меню. */
+    body.menu-open
+    {
+        overflow: hidden;
+    }
+
+    .header .header-panel
+    {
+        position: fixed;
+        top: var(--header-h, 171px);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        display: block;
+        padding: 24px 0 40px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: #fff;
+        visibility: hidden;
+        transform: translateX(-100%);
+        transition: transform .32s cubic-bezier(.4, 0, .2, 1), visibility .32s;
+
+        &.is-open
+        {
+            visibility: visible;
+            transform: none;
+        }
+    }
+
+    /* Обёртка становится обычным контейнером — так содержимое меню встаёт
+       ровно по линии логотипа на каждом шаге, без своих чисел. Флекс нужен,
+       чтобы переставить блоки местами: поиск стоит первым (order: -1),
+       хотя в разметке он последний — на десктопе порядок остаётся прежним. */
+    .header .header-panel-inner
+    {
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Внутри панели блоки идут столбцом и разделяются линиями.
+       Порядок: поиск, контакты, соцсети. Отступы у контактов и соцсетей
+       задают воздух между блоками (32px), а линия поля поиска идёт сразу
+       под ним — как на десктопе. */
+    .header .header-panel .header-info
+    {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        padding: 32px 0;
+    }
+
+    .header .header-panel .header-item
+    {
+        font-size: 16px;
+        white-space: normal;
+    }
+
+    .header .header-panel .header-social
+    {
+        gap: 24px;
+        margin: 0;
+        padding: 32px 0 0;
+        border-top: 1px solid $color-border;
+    }
+
+    /* Поиск первым, линия поля сразу под ним. order: -2, потому что
+       -1 занят ссылками меню, которые идут следом. */
+    .header .header-panel .header-search
+    {
+        order: -2;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border-top: 0;
+    }
+
+    .header .header-menu
+    {
+        gap: 32px;
+        margin-top: 28px;
+        padding-bottom: 4px;
+        overflow-x: auto;
+    }
+
+    .header .header-menu-link
+    {
+        font-size: 16px;
+    }
+}
+
+@media(max-width: 576px)
+{
+    /* Здесь строка меню уехала в мобильное меню, шапка стала низкой (90px),
+       и общие 53.5% срезали бы бургер. Белое держится до конца строки
+       с логотипом (74 из 90 = 82%), а растворяется только нижний отступ. */
+    .header
+    {
+        padding: 20px 0 16px;
+        background: linear-gradient(180deg, #fff 82%, rgba(255, 255, 255, 0));
+    }
+
+    /* Строка меню не влезает в шапку — уезжает в мобильное меню, в шапке
+       остаются логотип и бургер. */
+    .header .header-menu
+    {
+        display: none;
+    }
+
+    .header .header-panel-nav
+    {
+        order: -1;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 32px 0;
+    }
+
+    .header .header-panel-nav .header-menu-link
+    {
+        font-size: 16px;
+    }
+
+    /* пункты меню стоят между поиском и контактами — контактам нужна
+       своя линия сверху */
+    .header .header-panel .header-info
+    {
+        border-top: 1px solid $color-border;
+    }
+}
+
+/* Hero-слайдер */
+
+/* В макете стрелки стоят вне колонки контента (x 254 и 266 при контенте
+   от 360). На 1440 снаружи остаётся 135px, и стрелка на 254 ложится прямо
+   на текст слайда — поэтому здесь стрелки уходят к краям окна. */
+@media(max-width: 1440px)
+{
+    .hero-arrow-prev
+    {
+        left: 30px;
+    }
+
+    .hero-arrow-next
+    {
+        right: 30px;
+    }
+}
+
+/* На 1200 контент начинается на 103, и стрелка на 30…92 оставляет 11px
+   до текста — ещё не задевает. А ниже контейнер уже 1024: контент стартует
+   на W/2 − 497, то есть при 1170 это 88, и стрелка налезает на первую букву.
+   Снаружи места нет вовсе, поэтому тут обе стрелки уходят под текст,
+   к низу слайда — как они и стоят на 992. */
+@media(max-width: 1170px)
+{
+    .hero-arrow
+    {
+        top: auto;
+        bottom: 40px;
+    }
+}
+
+@media(max-width: 1200px)
+{
+    .hero-slide
+    {
+        .hero-slide-title
+        {
+            font-size: 44px;
+            line-height: 54px;
+        }
+
+        .hero-slide-content
+        {
+            padding-top: 150px;
+        }
+    }
+}
+
+@media(max-width: 992px)
+{
+    /* Шапка на этом шаге больше не лежит поверх hero (ей занимается блок
+       «Шапка» выше: relative и белый фон), поэтому здесь только сам hero.
+       Липнет он не к самому верху, а под шапкой: она тоже липкая и иначе
+       закрывала бы заголовок слайда. --header-h уже посчитан для меню. */
+    .hero
+    {
+        top: var(--header-h, 171px);
+        height: 520px;
+        margin-top: 0;
+    }
+
+    .hero-slide
+    {
+        height: 520px;
+
+        .hero-slide-content
+        {
+            padding-top: 90px;
+        }
+
+        .hero-slide-title
+        {
+            font-size: 34px;
+            line-height: 42px;
+        }
+
+        .hero-slide-btn
+        {
+            width: 260px;
+            height: 60px;
+        }
+    }
+
+    .hero-arrow
+    {
+        top: auto;
+        bottom: 70px;
+    }
+
+    .hero-slider .owl-dots
+    {
+        bottom: 24px;
+    }
+}
+
+@media(max-width: 576px)
+{
+    .hero
+    {
+        height: 460px;
+    }
+
+    .hero-slide
+    {
+        height: 460px;
+
+        .hero-slide-content
+        {
+            padding-top: 60px;
+        }
+
+        .hero-slide-title
+        {
+            font-size: 26px;
+            line-height: 32px;
+        }
+
+        .hero-slide-text
+        {
+            font-size: 14px;
+            line-height: 20px;
+        }
+
+        .hero-slide-btn
+        {
+            width: 100%;
+            max-width: 280px;
+        }
+    }
+
+    .hero-arrow
+    {
+        display: none;
+    }
+}
+
+/* Блок «Куб в цифрах» */
+
+/* Сцена масштабируется сама: все её размеры в style.scss записаны через
+   --u (дизайн-пиксель = 100vw / 1920, но не больше 1px). Отдельных ступеней
+   масштаба здесь больше не нужно — раньше их было две (.75 на 1440 и .625
+   на 1200), и между ними блок обрезался: на 1201 сцена просила 1286px,
+   на 993 — 1072px. */
+
+/* На телефоне пропорциональный масштаб не работает: вся композиция 1715px
+   сжалась бы до 335 и подписи в ромбах стали бы 5-пиксельными. Поэтому здесь
+   сцена пересобирается — заголовок сверху, ромбы сеткой 2×2. */
+@media(max-width: 576px)
+{
+    .numbers-inner
+    {
+        --u: 1px;
+
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        justify-items: center;
+        align-items: center;
+        height: auto;
+        padding: 0 15px;
+    }
+
+    .numbers-inner .container
+    {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .numbers-head
+    {
+        position: static;
+    }
+
+    .numbers-label
+    {
+        font-size: 14px;
+    }
+
+    .numbers-total
+    {
+        margin-top: 6px;
+        font-size: 110px;
+    }
+
+    .numbers-total-caption
+    {
+        margin-top: 12px;
+        font-size: 22px;
+    }
+
+    /* ромбы встают в сетку: размер задаёт колонка, квадрат внутри — 70.7%
+       (диагональ), текст — в процентах от этого квадрата */
+    .numbers-diamond,
+    .numbers-diamond-1,
+    .numbers-diamond-2,
+    .numbers-diamond-3,
+    .numbers-diamond-4
+    {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .numbers-square
+    {
+        width: 70.7%;
+        height: 70.7%;
+        border-radius: 14px;
+    }
+
+    .numbers-square-inner
+    {
+        width: 84%;
+    }
+
+    .numbers-value
+    {
+        font-size: 30px;
+    }
+
+    .numbers-label-small
+    {
+        margin-top: 6px;
+        font-size: 11px;
+    }
+
+    .numbers-diamond-4 .numbers-label-small
+    {
+        font-size: 12px;
+    }
+
+    /* мелкий декор привязан к макетным отступам и в сетке разъезжается,
+       а иконка скролла встаёт отдельной строкой */
+    .numbers-decor
+    {
+        display: none;
+    }
+
+    .numbers-scroll
+    {
+        position: static;
+        grid-column: 1 / -1;
+        width: 48px;
+        height: 48px;
+        margin-top: 8px;
+    }
+}
+
+/* Категории */
+
+/* Картинка справа живёт в пропорции 745 × 723 и на 1440 становится ниже
+   левой колонки на 30px — низ блока получается ступенькой. В макете низы
+   совпадают (725 против 723), поэтому растягиваем картинку на высоту
+   строки: она и так обрезается по object-fit: cover. */
+@media(max-width: 1440px)
+{
+    .categories-row
+    {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 1200px)
+{
+    /* Колонка 400, а не 360: под текст остаётся колонка − 148 (рамки 2,
+       padding 48, иконка 32, стрелка 18 и два зазора по 24) = 252.
+       «Детская одежда и товары» на 20px занимает 246px и влезает в одну
+       строку, как в макете; в 360-й колонке оставалось 212 и она
+       переносилась на две. */
+    .categories-col
+    {
+        width: 400px;
+    }
+
+    /* Строки поджимаются (33 → 20): при макетных отступах колонка выходит
+       640px, а картинка в пропорции 745 × 723 — 543px, и низ блока получается
+       ступенькой почти в 100px. С 20 колонка 570 против 543: картинка
+       растягивается на 5% (обрезка по cover незаметна), как на 1440. */
+    .categories-item
+    {
+        padding: 20px 22px 20px 26px;
+        gap: 24px;
+    }
+}
+
+@media (max-width: 992px)
+{
+    .categories-row
+    {
+        flex-direction: column;
+    }
+
+    .categories-col
+    {
+        width: 100%;
+    }
+
+    .categories-media
+    {
+        order: -1;
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px)
+{
+    .categories
+    {
+        padding: 36px 0 60px;
+    }
+
+    .categories-item
+    {
+        padding: 22px 20px;
+        gap: 18px;
+    }
+}
+
+/* Промо «Двойная выгода» */
+
+/* Точки в макете прижаты к линии контента: left: 50% и margin-left: -600px.
+   Это верно, пока контейнер 1230 (контент начинается на 50% - 600), то есть
+   от 1441 и шире. На 1440 контейнер уже 1200 и контент начинается
+   на 50% - 585 — правим только сдвиг, размеры точек не трогаем. */
+@media(max-width: 1440px)
+{
+    .promo .owl-dots
+    {
+        margin-left: -585px;
+    }
+}
+
+@media (max-width: 1200px)
+{
+    /* Слайд держит пропорцию фона 1920 × 750: при 1200 это 469px высоты.
+       Фиксированная высота здесь плоха — при 750 картинка режется на 25%
+       по бокам, а при «auto» (как было в заглушке) блок выходил 369px
+       и у фона срезало нижние 160px. С aspect-ratio фото совпадает
+       с кадром один в один и не режется вообще. */
+    .promo-slide
+    {
+        display: flex;
+        align-items: center;
+        height: auto;
+        padding: 0;
+        aspect-ratio: 1920 / 750;
+    }
+
+    .promo-slide-content
+    {
+        padding-top: 0;
+    }
+
+    .promo-slide-title
+    {
+        font-size: 64px;
+        line-height: 70px;
+    }
+
+    .promo-slide-btn
+    {
+        width: 290px;
+        height: 68px;
+        margin-top: 32px;
+    }
+
+    /* Контент центрируется по высоте, а точки остаются внизу. 40 — это
+       макетные 65 × 0,625, то есть та же доля высоты, что и на 1920. */
+    .promo .owl-dots
+    {
+        bottom: 40px;
+        margin-left: -497px;
+    }
+}
+
+/* Дальше контейнер сужается ещё трижды, и точки каждый раз надо
+   возвращать на линию контента: 50% − половина контейнера + 15 бортика.
+   Без этих трёх строк точки уехали бы на 224px левее при 768 и за экран. */
+
+@media (max-width: 1024px)
+{
+    .promo .owl-dots
+    {
+        margin-left: -481px;
+    }
+}
+
+@media (max-width: 992px)
+{
+    .promo .owl-dots
+    {
+        margin-left: -369px;
+    }
+}
+
+@media (max-width: 768px)
+{
+    /* Пропорция слайда здесь больше не работает: контент в 300px высоты
+       уже не влезает (заголовок переносится на две строки), и точки легли бы
+       на кнопку. Возвращаем обычный блок с отступами — до отдельного шага. */
+    .promo-slide
+    {
+        display: block;
+        padding: 48px 0 72px;
+        aspect-ratio: auto;
+    }
+
+    .promo .owl-dots
+    {
+        bottom: 30px;
+        margin-left: -273px;
+    }
+}
+
+@media (max-width: 576px)
+{
+    .promo .owl-dots
+    {
+        left: 15px;
+        margin-left: 0;
+    }
+}
+
+/* Подвал */
+
+@media (max-width: 1440px)
+{
+    /* В макете 300 + 224 + 208 + 200 + 268 = ровно 1200. На 1440 контент
+       1170, поэтому поджимаются только отступы: колонки остаются 300/208/268,
+       а правый край номера снова встаёт на линию контента. */
+    .footer-menu
+    {
+        margin-left: 202px;
+    }
+
+    .footer-right
+    {
+        margin-left: 192px;
+    }
+
+    /* Декор — 368px контуров кубов, прижат к правому краю окна. На 1440
+       от контента до края остаётся 135px, и узор заезжает под тексты правой
+       колонки (копирайт, «Разработка сайта»). В макете он лежит снаружи
+       колонки, повторять наложение на 1440 нечем — прячем. */
+    .footer-decor
+    {
+        display: none;
+    }
+}
+
+@media (max-width: 1200px)
+{
+    /* Контент 994 при колонках 300 / 208 / 240. Отступы 130 и 116 — это
+       макетные 224 и 200, сжатые в той же пропорции (1,12), чтобы правая
+       колонка снова упиралась в линию контента: было 40 на глаз, и номер
+       обрывался за 166px до края. */
+    .footer-menu
+    {
+        margin-left: 130px;
+    }
+
+    .footer-right
+    {
+        width: 240px;
+        margin-left: 116px;
+    }
+
+    /* Номер 24px: 175px текста + 49 иконка + 14 зазор = 238 в колонке 240 —
+       так он снова заканчивается на линии контента (при 28px нужно 268). */
+    .footer-phone-number
+    {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 992px)
+{
+    .footer-top
+    {
+        flex-wrap: wrap;
+        gap: 40px;
+    }
+
+    .footer-menu,
+    .footer-right
+    {
+        margin-left: 0;
+    }
+}

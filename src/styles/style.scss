@@ -46,6 +46,28 @@ body
         }
     }
 
+    /* Панель — обёртка над контактами, соцсетями и поиском. На десктопе это
+       просто строка шапки: она забирает свободное место и держит внутри
+       прежние отступы, поэтому раскладка 1920 не меняется. На 992 обёртка
+       становится полноэкранным меню (см. response.scss).
+
+       .header-panel-inner существует только ради выравнивания по контейнеру
+       на мобильном. Здесь он display: contents — то есть контакты, соцсети
+       и поиск остаются прямыми флекс-элементами панели, как если бы обёртки
+       не было. */
+    .header-panel
+    {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        min-width: 0;
+    }
+
+    .header-panel-inner
+    {
+        display: contents;
+    }
+
     .header-info
     {
         display: flex;
@@ -159,113 +181,6 @@ body
             color: $color-accent;
         }
     }
-
-    /* Адаптив. Мобильного макета нет — это запасная раскладка,
-       чтобы шапка не ломалась. Уточняется, когда появится дизайн. */
-
-    @media(max-width: 1200px)
-    {
-        .header-info
-        {
-            display: none;
-        }
-    }
-
-    @media(max-width: 992px)
-    {
-        .header-top
-        {
-            height: auto;
-            min-height: 54px;
-            gap: 20px;
-        }
-
-        .header-logo
-        {
-            align-self: center;
-            margin-right: 0;
-        }
-
-        .header-social
-        {
-            margin-left: auto;
-        }
-
-        .header-search
-        {
-            margin-left: 0;
-        }
-
-        .header-menu
-        {
-            gap: 32px;
-            margin-top: 28px;
-            padding-bottom: 4px;
-            overflow-x: auto;
-        }
-
-        .header-menu-link
-        {
-            font-size: 16px;
-        }
-    }
-
-    @media(max-width: 768px)
-    {
-        .header-social-item span
-        {
-            display: none;
-        }
-
-        .header-search
-        {
-            width: 110px;
-        }
-    }
-
-    @media(max-width: 576px)
-    {
-        .header-top
-        {
-            display: block;
-        }
-
-        .header-logo
-        {
-            display: inline-block;
-            margin-right: 0;
-        }
-
-        .header-social
-        {
-            display: none;
-        }
-
-        .header-search
-        {
-            width: 100%;
-            margin: 14px 0 0;
-        }
-
-        .header-menu
-        {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px 20px;
-            margin-top: 20px;
-        }
-
-        .header-menu-link
-        {
-            font-size: 14px;
-            white-space: normal;
-        }
-
-        &
-        {
-            padding: 20px 0 16px;
-        }
-    }
 }
 
 /* Hero-слайдер */
@@ -278,13 +193,19 @@ body
     display: flow-root;
 }
 
-/* Шапка фиксируется вместе с hero: обёртка нулевой высоты,
-   внутри неё шапка остаётся абсолютной */
+/* Шапка зафиксирована наверху на всю страницу: обёртка нулевой высоты,
+   внутри неё шапка остаётся абсолютной и лежит поверх hero.
+   Не sticky: обёртка лежит внутри .hero-stage, поэтому sticky кончалась
+   вместе со сценой цифр и после неё шапка уезжала навсегда.
+   z-index 40 — выше секций (у категорий и промо 30), но ниже сцены цифр:
+   она шапку перекрывает и «прячет», а после сцены шапка снова видна. */
 .header-holder
 {
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 10;
+    right: 0;
+    left: 0;
+    z-index: 40;
     height: 0;
 }
 
@@ -448,129 +369,27 @@ body
     }
 }
 
-@media(max-width: 1200px)
-{
-    .hero-slide
-    {
-        .hero-slide-title
-        {
-            font-size: 44px;
-            line-height: 54px;
-        }
-
-        .hero-slide-content
-        {
-            padding-top: 150px;
-        }
-    }
-
-    .hero-arrow-prev
-    {
-        left: 30px;
-    }
-
-    .hero-arrow-next
-    {
-        right: 30px;
-    }
-}
-
-@media(max-width: 992px)
-{
-    .header
-    {
-        position: static;
-        background: #fff;
-    }
-
-    .hero
-    {
-        height: 520px;
-        margin-top: 0;
-    }
-
-    .hero-slide
-    {
-        height: 520px;
-
-        .hero-slide-content
-        {
-            padding-top: 90px;
-        }
-
-        .hero-slide-title
-        {
-            font-size: 34px;
-            line-height: 42px;
-        }
-
-        .hero-slide-btn
-        {
-            width: 260px;
-            height: 60px;
-        }
-    }
-
-    .hero-arrow
-    {
-        top: auto;
-        bottom: 70px;
-    }
-
-    .hero-slider .owl-dots
-    {
-        bottom: 24px;
-    }
-}
-
-@media(max-width: 576px)
-{
-    .hero
-    {
-        height: 460px;
-    }
-
-    .hero-slide
-    {
-        height: 460px;
-
-        .hero-slide-content
-        {
-            padding-top: 60px;
-        }
-
-        .hero-slide-title
-        {
-            font-size: 26px;
-            line-height: 32px;
-        }
-
-        .hero-slide-text
-        {
-            font-size: 14px;
-            line-height: 20px;
-        }
-
-        .hero-slide-btn
-        {
-            width: 100%;
-            max-width: 280px;
-        }
-    }
-
-    .hero-arrow
-    {
-        display: none;
-    }
-}
-
 /* Блок «Куб в цифрах» */
 
-/* Блок «Куб в цифрах»: статичная раскладка на 858px по макету */
+/* Блок «Куб в цифрах»: статичная раскладка на 858px по макету
+   z-index 50 — выше фиксированной шапки (40): пока сцена на экране, она её
+   перекрывает, а после сцены шапка снова видна.
+
+   Сцена считается от ширины окна, а не от контейнера: ромбы стоят абсолютно
+   от центра (50% ± 837px) и на 1920 занимают 1715px. Поэтому все её размеры
+   записаны не в пикселях, а в «дизайн-пикселях» — --u, который равен 1px при
+   1920 и пропорционально уменьшается ниже (1440 → .75, 1200 → .625 и т. д.).
+   Так блок сам масштабируется целиком на любой ширине: ромбы не вылезают
+   за края, а пропорции и вертикальные отступы макета сохраняются. */
+@function u($value)
+{
+    @return calc(#{$value} * var(--u));
+}
+
 .numbers-scene
 {
     position: relative;
-    z-index: 20;
+    z-index: 50;
     height: 400vh;
 }
 
@@ -588,18 +407,21 @@ body
 
 .numbers-inner
 {
+    /* «дизайн-пиксель»: 1px при ширине макета 1920, дальше — пропорционально */
+    --u: min(1px, 100vw / 1920);
+
     position: relative;
     /* 880 — реальная высота содержимого (низ третьего ромба 852 + запас):
     /* при центрировании блок не должен уезжать за низ экрана */
     flex: none;
     width: 100%;
-    height: 880px;
+    height: u(880);
 }
 
 .numbers-head
 {
     position: absolute;
-    top: 145px;
+    top: u(145);
     right: 0;
     left: 0;
     text-align: center;
@@ -608,7 +430,7 @@ body
 .numbers-label
 {
     display: block;
-    font-size: 22.5px;
+    font-size: u(22.5);
     font-weight: 700;
     line-height: 1;
     letter-spacing: .04em;
@@ -618,8 +440,8 @@ body
 
 .numbers-total
 {
-    margin-top: 9px;
-    font-size: 305px;
+    margin-top: u(9);
+    font-size: u(305);
     font-weight: 700;
     line-height: .82;
     letter-spacing: -.02em;
@@ -635,8 +457,8 @@ body
 
 .numbers-total-caption
 {
-    margin: 21px 0 0;
-    font-size: 65px;
+    margin: u(21) 0 0;
+    font-size: u(65);
     font-weight: 700;
     line-height: 1;
     letter-spacing: -.01em;
@@ -650,32 +472,32 @@ body
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 402px;
-    height: 402px;
+    width: u(402);
+    height: u(402);
 }
 
 .numbers-diamond-1
 {
-    top: 71px;
-    left: calc(50% - 837px);
+    top: u(71);
+    left: calc(50% - 837 * var(--u));
 }
 
 .numbers-diamond-2
 {
-    top: 102px;
-    left: calc(50% + 476px);
+    top: u(102);
+    left: calc(50% + 476 * var(--u));
 }
 
 .numbers-diamond-3
 {
-    top: 450px;
-    left: calc(50% - 634px);
+    top: u(450);
+    left: calc(50% - 634 * var(--u));
 }
 
 .numbers-diamond-4
 {
-    top: 451px;
-    left: calc(50% + 284px);
+    top: u(451);
+    left: calc(50% + 284 * var(--u));
 }
 
 .numbers-square
@@ -683,16 +505,16 @@ body
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 284px;
-    height: 284px;
+    width: u(284);
+    height: u(284);
     background: $color-accent;
-    border-radius: 24px;
+    border-radius: u(24);
     transform: rotate(45deg);
 }
 
 .numbers-square-inner
 {
-    width: 240px;
+    width: u(240);
     text-align: center;
     color: #fff;
     transform: rotate(-45deg);
@@ -701,21 +523,21 @@ body
 .numbers-value
 {
     display: block;
-    font-size: 58px;
+    font-size: u(58);
     font-weight: 700;
     line-height: 1;
 }
 
 .numbers-diamond-4 .numbers-label-small
 {
-    font-size: 30px;
+    font-size: u(30);
 }
 
 .numbers-label-small
 {
     display: block;
-    margin-top: 12px;
-    font-size: 24px;
+    margin-top: u(12);
+    font-size: u(24);
     font-weight: 600;
     line-height: 1.15;
     letter-spacing: .02em;
@@ -728,66 +550,66 @@ body
     position: absolute;
     background: #edf1fd;
     border: 2px solid $color-accent;
-    border-radius: 6px;
+    border-radius: u(6);
     transform: rotate(45deg);
 }
 
 .numbers-decor-1a
 {
-    top: -26px;
-    left: 101px;
-    width: 58px;
-    height: 58px;
+    top: u(-26);
+    left: u(101);
+    width: u(58);
+    height: u(58);
 }
 
 .numbers-decor-2a
 {
-    top: -54px;
-    left: 239px;
-    width: 81px;
-    height: 81px;
+    top: u(-54);
+    left: u(239);
+    width: u(81);
+    height: u(81);
 }
 
 .numbers-decor-2b
 {
-    top: 80px;
-    left: 370px;
-    width: 81px;
-    height: 81px;
+    top: u(80);
+    left: u(370);
+    width: u(81);
+    height: u(81);
 }
 
 .numbers-decor-3a
 {
-    top: -58px;
-    left: 196px;
-    width: 45px;
-    height: 45px;
+    top: u(-58);
+    left: u(196);
+    width: u(45);
+    height: u(45);
 }
 
 .numbers-decor-3b
 {
-    top: -10px;
-    left: 236px;
-    width: 23px;
-    height: 23px;
-    border-radius: 4px;
+    top: u(-10);
+    left: u(236);
+    width: u(23);
+    height: u(23);
+    border-radius: u(4);
 }
 
 .numbers-decor-4a
 {
-    top: -26px;
-    left: 101px;
-    width: 58px;
-    height: 58px;
+    top: u(-26);
+    left: u(101);
+    width: u(58);
+    height: u(58);
 }
 
 .numbers-scroll
 {
     position: absolute;
-    top: 620px;
-    left: calc(50% - 54px);
-    width: 108px;
-    height: 108px;
+    top: u(620);
+    left: calc(50% - 54 * var(--u));
+    width: u(108);
+    height: u(108);
 }
 /* Блок категорий: список слева, одна картинка справа */
 
@@ -949,52 +771,6 @@ body
     }
 }
 
-@media (max-width: 1200px)
-{
-    .categories-col
-    {
-        width: 360px;
-    }
-
-    .categories-name
-    {
-        font-size: 21px;
-    }
-}
-
-@media (max-width: 992px)
-{
-    .categories-row
-    {
-        flex-direction: column;
-    }
-
-    .categories-col
-    {
-        width: 100%;
-    }
-
-    .categories-media
-    {
-        order: -1;
-        width: 100%;
-    }
-}
-
-@media (max-width: 576px)
-{
-    .categories
-    {
-        padding: 36px 0 60px;
-    }
-
-    .categories-item
-    {
-        padding: 22px 20px;
-        gap: 18px;
-    }
-}
-
 /* Промо «Двойная выгода» — карусель на всю ширину.
    Фон слайда — готовая картинка 1920×750: в ней уже фото, маска и декор,
    поэтому в вёрстке ничего не склеивается. */
@@ -1098,40 +874,6 @@ body
     &.active
     {
         background: $color-accent;
-    }
-}
-
-@media (max-width: 1200px)
-{
-    .promo-slide
-    {
-        height: auto;
-        padding: 60px 0 90px;
-    }
-
-    .promo-slide-content
-    {
-        padding-top: 0;
-    }
-
-    .promo-slide-title
-    {
-        font-size: 64px;
-        line-height: 70px;
-    }
-
-    .promo-slide-btn
-    {
-        width: 290px;
-        height: 68px;
-        margin-top: 32px;
-    }
-
-    .promo .owl-dots
-    {
-        bottom: 30px;
-        left: 15px;
-        margin-left: 0;
     }
 }
 
@@ -1375,48 +1117,4 @@ body
     right: 0;
     display: block;
     pointer-events: none;
-}
-
-@media (max-width: 1200px)
-{
-    .footer-left
-    {
-        width: 280px;
-    }
-
-    .footer-menu
-    {
-        margin-left: 60px;
-    }
-
-    .footer-right
-    {
-        width: 240px;
-        margin-left: 40px;
-    }
-
-    .footer-phone-number
-    {
-        font-size: 22px;
-    }
-
-    .footer-decor
-    {
-        display: none;
-    }
-}
-
-@media (max-width: 992px)
-{
-    .footer-top
-    {
-        flex-wrap: wrap;
-        gap: 40px;
-    }
-
-    .footer-menu,
-    .footer-right
-    {
-        margin-left: 0;
-    }
 }

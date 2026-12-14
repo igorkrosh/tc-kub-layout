@@ -7,6 +7,135 @@ function Core()
     InitNumbersMotion();
     InitCategories();
     InitOwlCarousel();
+    InitHeaderMenu();
+    InitHeaderScroll();
+}
+
+/* Шапка зафиксирована наверху на всю страницу, но наверху страницы она
+   прозрачная (лежит на белой вуали hero, как в макете), а над категориями
+   и промо ей нужен белый фон. Поэтому, когда сцена цифр прокручена, вешаем
+   класс scrolled. Порог — низ сцены: пока она на экране, шапка всё равно
+   закрыта ею, так что переключение не видно. */
+function InitHeaderScroll()
+{
+    const header = document.querySelector('.header');
+    const scene = document.querySelector('.numbers-scene');
+
+    if (!header || !scene)
+        return;
+
+    let ticking = false;
+
+    function update()
+    {
+        ticking = false;
+        header.classList.toggle('scrolled', scene.getBoundingClientRect().bottom <= header.offsetHeight);
+    }
+
+    /* прокрутка считается в следующем кадре: обработчик срабатывает часто,
+       а getBoundingClientRect заставляет браузер пересчитать раскладку */
+    function onScroll()
+    {
+        if (ticking)
+            return;
+
+        ticking = true;
+        window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+}
+
+/* Мобильное меню шапки: ниже 992 контакты, соцсети и поиск прячутся
+   в полноэкранную панель, которая выезжает слева. Здесь только состояние:
+   классы на панели, кнопке и body плюс высота шапки в --header-h (по ней
+   панель начинается ровно под шапкой — её высота зависит от того, во сколько
+   строк встало меню). Раскладку целиком задаёт response.scss, поэтому
+   на десктопе этот код ничего не меняет. */
+function InitHeaderMenu()
+{
+    const button = document.querySelector('.btn-menu');
+    const panel = document.getElementById('header-panel');
+    const header = document.querySelector('.header');
+
+    if (!button || !panel)
+        return;
+
+    const desktop = window.matchMedia('(min-width: 993px)');
+
+    /* Высота шапки меняется от ширины (меню может переноситься на вторую
+       строку), поэтому меряем её при открытии и на ресайзе. */
+    function syncHeaderHeight()
+    {
+        if (!header)
+            return;
+
+        document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+    }
+
+    function toggle(open)
+    {
+        // до переключения классов: панель должна встать на место без прыжка
+        if (open)
+            syncHeaderHeight();
+
+        panel.classList.toggle('is-open', open);
+        button.classList.toggle('active', open);
+        button.setAttribute('aria-expanded', open ? 'true' : 'false');
+        document.body.classList.toggle('menu-open', open);
+
+        // и ещё раз после кадра: шапка уже fixed, ширина могла измениться
+        if (open)
+            requestAnimationFrame(syncHeaderHeight);
+    }
+
+    window.addEventListener('resize', syncHeaderHeight);
+
+    /* Сразу и после загрузки: по этой переменной hero липнет под шапкой,
+       поэтому она нужна ещё до первого открытия меню. После load — потому
+       что шрифты к этому моменту точно применены и высота окончательная. */
+    syncHeaderHeight();
+    window.addEventListener('load', syncHeaderHeight);
+
+    button.addEventListener('click', function () {
+        toggle(!panel.classList.contains('is-open'));
+    });
+
+    /* Клик мимо панели закрывает её. Кнопка проверяется отдельно: её
+       собственный клик тоже всплывает сюда, но обработчик выше уже
+       переключил состояние. Ссылка внутри панели закрывает меню — иначе
+       оно остаётся висеть поверх перехода. Поле поиска не закрывает. */
+    document.addEventListener('click', function (event) {
+        if (!panel.classList.contains('is-open'))
+            return;
+
+        const link = event.target.closest && event.target.closest('.header-panel a');
+
+        if (link) {
+            toggle(false);
+            return;
+        }
+
+        if (panel.contains(event.target) || button.contains(event.target))
+            return;
+
+        toggle(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape')
+            toggle(false);
+    });
+
+    /* На десктопе панель — обычная строка, но открытый класс ей там не нужен:
+       иначе после ресайза останутся висеть бургер-крестик и aria-expanded. */
+    desktop.addEventListener('change', function (event) {
+        if (event.matches)
+            toggle(false);
+    });
 }
 
 /* Блок «Куб в цифрах» — скролл-сцена.
