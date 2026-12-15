@@ -1,16 +1,18 @@
 //- Ссылки меню нужны дважды: строкой под шапкой и внутри мобильного меню
 //- (ниже 576 строку убираем, там она не влезает). Список один, чтобы
 //- пункты не разъезжались.
--
+- 
     const navLinks = [
-        { title: 'Магазины', href: '#' },
+        { key: 'stores', title: 'Магазины', href: 'stores.html' },
         { title: 'Услуги', href: '#' },
         { title: 'Акции и новости', href: '#' },
         { title: 'Арендаторам', href: '#' },
         { title: 'О нас', href: '#' },
     ];
+    const currentNav = typeof activeNav !== 'undefined' ? activeNav : '';
+    const solidHeader = typeof headerSolid !== 'undefined' ? headerSolid : false;
 
-header.header
+header.header(class=solidHeader ? 'header--solid' : '')
     .container
         .header-top
             a.header-logo(href="#")
@@ -49,10 +51,10 @@ header.header
                     //- строка из шапки уезжает сюда.
                     nav.header-panel-nav
                         each link in navLinks
-                            a.header-menu-link(href=link.href)= link.title
+                            a.header-menu-link(href=link.href class={ 'is-active': link.key === currentNav })= link.title
 
             button.btn-menu(type="button" aria-label="Меню" aria-expanded="false" aria-controls="header-panel")
                 span
         nav.header-menu
             each link in navLinks
-                a.header-menu-link(href=link.href)= link.title
+                a.header-menu-link(href=link.href class={ 'is-active': link.key === currentNav })= link.title

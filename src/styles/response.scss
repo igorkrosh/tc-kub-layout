@@ -88,7 +88,7 @@
 
 @media(min-width: 993px)
 {
-    .header:not(.scrolled)
+    .header:not(.scrolled):not(.header--solid)
     {
         background: none;
     }
@@ -827,5 +827,197 @@
     .footer-right
     {
         margin-left: 0;
+    }
+}
+
+/* Страница магазинов */
+
+@media(max-width: 1200px)
+{
+    .stores-search
+    {
+        width: 288px;
+    }
+
+    .stores-filter
+    {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .stores-filter-category
+    {
+        width: 232px;
+        padding: 0 18px 0 14px;
+    }
+
+    .stores-filter-floor
+    {
+        gap: 10px;
+        width: 130px;
+        padding: 0 16px 0 12px;
+    }
+
+    .stores-filter-sort
+    {
+        gap: 8px;
+        width: 212px;
+        padding: 0 18px 0 12px;
+    }
+
+    .stores-search-input
+    {
+        font-size: 14px;
+    }
+
+    .stores-filters
+    {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 1024px)
+{
+    .stores-search
+    {
+        width: 272px;
+    }
+
+    .stores-filter-category
+    {
+        width: 220px;
+    }
+
+    .stores-filter-floor
+    {
+        width: 125px;
+    }
+
+    .stores-filter-sort
+    {
+        width: 202px;
+    }
+}
+
+@media(max-width: 992px)
+{
+    .stores-page
+    {
+        padding-top: var(--header-h, 171px);
+    }
+
+    .stores-filters
+    {
+        flex-wrap: wrap;
+    }
+
+    .stores-search
+    {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    .stores-filter-category
+    {
+        flex: 1 1 220px;
+        width: auto;
+    }
+
+    .stores-filter-floor
+    {
+        flex: 0 1 135px;
+        width: auto;
+    }
+
+    .stores-filter-sort
+    {
+        flex: 1 1 200px;
+        width: auto;
+    }
+
+    .stores-grid
+    {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 768px)
+{
+    .stores-title
+    {
+        margin-top: 20px;
+        font-size: 56px;
+        line-height: 56px;
+    }
+
+    .stores-filters
+    {
+        margin-top: 28px;
+    }
+
+    .stores-filter-category
+    {
+        flex-basis: 100%;
+    }
+
+    .stores-grid
+    {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 28px;
+    }
+
+    .stores-main
+    {
+        padding-bottom: 50px;
+    }
+}
+
+@media(max-width: 576px)
+{
+    .stores-page
+    {
+        padding-top: var(--header-h, 90px);
+    }
+
+    .stores-title
+    {
+        font-size: 44px;
+        line-height: 46px;
+    }
+
+    .stores-filters
+    {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stores-search,
+    .stores-filter
+    {
+        flex: none;
+        width: 100%;
+    }
+
+    .stores-filter-category,
+    .stores-filter-floor,
+    .stores-filter-sort
+    {
+        flex: none;
+        width: 100%;
+    }
+
+    .stores-view
+    {
+        align-self: flex-start;
+        margin-left: 0;
+    }
+
+}
+
+@media(max-width: 480px)
+{
+    .stores-grid
+    {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
