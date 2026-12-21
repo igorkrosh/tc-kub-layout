@@ -1,23 +1,31 @@
 -
     //- Пока в макете четыре магазина, повторённые на три ряда. В админке
-    //- каждая карточка будет отдельной готовой картинкой: логотип, фото,
-    //- название и этаж уже внутри файла.
+    //- картинка задаёт визуал магазина (логотип и фото), а категория
+    //- и бейдж этажа собираются вёрсткой.
     const stores = [
         {
-            image: '@assets/images/stores/store-1.jpg',
-            title: 'Автосуши и автопицца — рестораны и доставка, 2 этаж'
+            image: '@assets/images/stores/store-placeholder.png',
+            name: 'Автосуши и автопицца',
+            category: 'Рестораны\nи доставка',
+            floor: '2'
         },
         {
-            image: '@assets/images/stores/store-2.jpg',
-            title: 'ВелоСтрана.ру — велосипеды, аксессуары и сервис, 2 этаж'
+            image: '@assets/images/stores/store-placeholder.png',
+            name: 'ВелоСтрана.ру',
+            category: 'Велосипеды,\nаксессуары\nи сервис',
+            floor: '2'
         },
         {
-            image: '@assets/images/stores/store-3.jpg',
-            title: 'Форсаж — товары для авто, 2 этаж'
+            image: '@assets/images/stores/store-placeholder.png',
+            name: 'Форсаж',
+            category: 'Товары\nдля авто',
+            floor: '2'
         },
         {
-            image: '@assets/images/stores/store-4.jpg',
-            title: 'Афоня-сантехника — сантехника и комплектующие, 2 этаж'
+            image: '@assets/images/stores/store-placeholder.png',
+            name: 'Афоня-сантехника',
+            category: 'Сантехника\nи комплектующие',
+            floor: '2'
         },
     ];
     const storesGrid = stores.concat(stores, stores);
@@ -66,14 +74,12 @@ main.stores-main
                     option(value="za") По алфавиту Я-А
                 img.stores-filter-chevron(src="@assets/images/stores/icon-chevron.png" alt="" width="13" height="9")
 
-            .stores-view
-                button.stores-view-btn.is-active(type="button" aria-label="Показывать плиткой" aria-pressed="true")
-                    img(src="@assets/images/stores/icon-grid.png" alt="" width="21" height="21")
-                span.stores-view-divider(aria-hidden="true")
-                button.stores-view-btn(type="button" aria-label="Показывать списком" aria-pressed="false")
-                    img(src="@assets/images/stores/icon-list.png" alt="" width="23" height="21")
-
         .stores-grid
             each store in storesGrid
                 a.stores-card(href="#")
-                    img.stores-card-image(src=store.image alt=store.title width="287" height="352")
+                    img.stores-card-image(src=store.image alt=store.name width="287" height="352")
+                    .stores-card-info
+                        .stores-card-category= store.category
+                    .stores-card-floor
+                        span.stores-card-floor-number= store.floor
+                        span.stores-card-floor-label этаж
