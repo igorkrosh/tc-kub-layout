@@ -943,7 +943,7 @@
 
 @media(max-width: 768px)
 {
-    .stores-title
+    .page-title
     {
         margin-top: 20px;
         font-size: 56px;
@@ -979,7 +979,7 @@
         padding-top: var(--header-h, 90px);
     }
 
-    .stores-title
+    .page-title
     {
         font-size: 44px;
         line-height: 46px;
@@ -1013,5 +1013,107 @@
     .stores-grid
     {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Страница «Акции и новости» */
+
+@media(max-width: 1200px)
+{
+    .feed-tabs
+    {
+        gap: 60px;
+    }
+}
+
+@media(max-width: 992px)
+{
+    .feed-page
+    {
+        padding-top: var(--header-h, 171px);
+    }
+
+    .feed-tabs
+    {
+        gap: 48px;
+    }
+
+    .feed-list
+    {
+        gap: 28px 24px;
+        margin-top: 48px;
+    }
+
+    .feed-social
+    {
+        margin-top: 56px;
+    }
+
+    .feed-main
+    {
+        padding-bottom: 60px;
+    }
+}
+
+@media(max-width: 768px)
+{
+    .feed-tabs
+    {
+        gap: 40px;
+        margin-top: 24px;
+    }
+
+    .feed-list
+    {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 36px;
+    }
+
+    .feed-social
+    {
+        margin-top: 40px;
+    }
+
+    .feed-main
+    {
+        padding-bottom: 50px;
+    }
+}
+
+@media(max-width: 576px)
+{
+    .feed-page
+    {
+        padding-top: var(--header-h, 90px);
+    }
+
+    .feed-tabs
+    {
+        gap: 24px;
+        margin-top: 20px;
+    }
+
+    .feed-tab
+    {
+        padding-bottom: 6px;
+        font-size: 16px;
+        line-height: 20px;
+    }
+
+    .feed-list
+    {
+        gap: 16px;
+        margin-top: 28px;
+    }
+
+    .feed-social
+    {
+        margin-top: 28px;
+    }
+
+    .feed-item,
+    .feed-social
+    {
+        border-radius: 16px;
     }
 }

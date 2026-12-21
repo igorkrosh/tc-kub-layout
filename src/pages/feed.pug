@@ -1,0 +1,16 @@
+extends @src/layouts/default
+
+//- Вёрстка страницы «Акции и новости» по макету .design/Акции и Новости.psd
+//- Секции: шапка, хлебные крошки, заголовок, табы, лента карточек, подвал
+block content
+    -
+        const activeNav = 'feed';
+        const headerSolid = true;
+
+    .feed-page
+        include @src/components/core/page-decor
+
+        .header-holder
+            include @src/components/core/header
+
+        include @src/components/sections/feed

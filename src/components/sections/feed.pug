@@ -1,0 +1,92 @@
+-
+    //- Карточки ленты — готовые картинки целиком: в макете вся лента лежит
+    //- одним растровым слоем, поэтому текст, фото и стрелки уже внутри файла.
+    //- Админка меняет файл, вёрстку трогать не нужно. Категория нужна только
+    //- для фильтра табами (акция / новость / событие).
+    const feedItems = [
+        {
+            image: 'feed-banner.jpg',
+            width: 1202,
+            height: 411,
+            category: 'promo',
+            featured: true,
+            alt: 'Двойная выгода — скидки, подарки и специальные предложения в магазинах ТЦ «Куб»',
+            href: '#',
+        },
+        {
+            image: 'feed-card-news.jpg',
+            width: 585,
+            height: 315,
+            category: 'news',
+            alt: 'Новая коллекция Familia — уже в ТЦ «Куб»',
+            href: '#',
+        },
+        {
+            image: 'feed-card-event.jpg',
+            width: 585,
+            height: 315,
+            category: 'event',
+            alt: 'Клуб «Самоделкин» — творческий мастер-класс для детей',
+            href: '#',
+        },
+    ];
+    const feedTabs = [
+        { id: 'all', title: 'Все' },
+        { id: 'promo', title: 'Акции' },
+        { id: 'news', title: 'Новости' },
+        { id: 'event', title: 'События' },
+    ];
+
+main.feed-main
+    .container
+        nav.page-breadcrumbs(aria-label="Хлебные крошки")
+            a.page-breadcrumbs-link(href="index.html") Главная
+            span.page-breadcrumbs-sep /
+            span.page-breadcrumbs-current Акции и новости
+
+        h1.page-title Акции и новости
+
+        .feed-tabs(role="group" aria-label="Фильтр публикаций")
+            each tab, index in feedTabs
+                button.feed-tab(
+                    type="button"
+                    data-feed-filter=tab.id
+                    class={ 'is-active': index === 0 }
+                    aria-pressed=(index === 0 ? 'true' : 'false')
+                )= tab.title
+
+        .feed-list
+            each item in feedItems
+                a.feed-item(
+                    href=item.href
+                    class={ 'feed-item--featured': item.featured }
+                    data-category=item.category
+                )
+                    img.feed-item-image(
+                        src='@assets/images/feed/' + item.image
+                        alt=item.alt
+                        width=item.width
+                        height=item.height
+                    )
+
+        //- Один готовый баннер соцсетей, как он нарисован в макете. Поверх
+        //- кнопок VK и MAX лежат прозрачные ссылки: сами кнопки — часть картинки.
+        .feed-social
+            img.feed-social-image(
+                src="@assets/images/feed/feed-social.jpg"
+                alt="Следите за акциями и новостями в соцсетях: ВКонтакте и MAX"
+                width="1202"
+                height="247"
+            )
+            a.feed-social-link.feed-social-link-vk(
+                href="https://vk.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="ВКонтакте"
+            )
+            a.feed-social-link.feed-social-link-max(
+                href="https://max.ru"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="MAX"
+            )

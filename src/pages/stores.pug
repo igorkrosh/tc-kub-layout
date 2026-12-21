@@ -8,10 +8,7 @@ block content
         const headerSolid = true;
 
     .stores-page
-        .stores-decor-wrap(aria-hidden="true")
-            .stores-decor
-                each index in [1, 2, 3, 4, 5, 6]
-                    span(class=`stores-decor-item stores-decor-item-${index}`)
+        include @src/components/core/page-decor
 
         .header-holder
             include @src/components/core/header

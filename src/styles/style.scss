@@ -1158,10 +1158,10 @@ body
     background: #fff;
 }
 
-/* Фоновые контуры кубов в верхних углах. Позиция привязана к колонке
+/* Фоновые контуры кубов в верхних углах страниц. Позиция привязана к колонке
    контента, поэтому на узких экранах декор сам уходит за край окна,
-   а не наезжает на заголовок. */
-.stores-decor-wrap
+   а не наезжает на заголовок. Общий для «Магазинов» и «Акций и новостей». */
+.page-decor-wrap
 {
     position: absolute;
     top: 0;
@@ -1173,7 +1173,7 @@ body
     pointer-events: none;
 }
 
-.stores-decor
+.page-decor
 {
     position: absolute;
     top: 0;
@@ -1183,7 +1183,7 @@ body
     margin-left: -600px;
 }
 
-.stores-decor-item
+.page-decor-item
 {
     position: absolute;
     display: block;
@@ -1195,39 +1195,39 @@ body
     transform: rotate(45deg);
 }
 
-.stores-decor-item-1
+.page-decor-item-1
 {
     top: -4px;
     left: -449px;
 }
 
-.stores-decor-item-2
+.page-decor-item-2
 {
     top: 225px;
     left: -449px;
 }
 
-.stores-decor-item-3
+.page-decor-item-3
 {
     top: 110px;
     left: -332px;
 }
 
-.stores-decor-item-4
+.page-decor-item-4
 {
     top: -96px;
     left: 1379px;
     opacity: .11;
 }
 
-.stores-decor-item-5
+.page-decor-item-5
 {
     top: 133px;
     left: 1379px;
     opacity: .11;
 }
 
-.stores-decor-item-6
+.page-decor-item-6
 {
     top: 18px;
     left: 1496px;
@@ -1241,7 +1241,7 @@ body
     padding-bottom: 87px;
 }
 
-.stores-breadcrumbs
+.page-breadcrumbs
 {
     display: flex;
     align-items: center;
@@ -1253,7 +1253,7 @@ body
     line-height: 20px;
 }
 
-.stores-breadcrumbs-link
+.page-breadcrumbs-link
 {
     color: #6b6c6c;
     transition: color .2s;
@@ -1264,12 +1264,12 @@ body
     }
 }
 
-.stores-breadcrumbs-current
+.page-breadcrumbs-current
 {
     color: $color-accent;
 }
 
-.stores-title
+.page-title
 {
     margin: 28px 0 0;
     color: $color-text;
@@ -1470,7 +1470,7 @@ body
 .stores-card-category
 {
     color: $color-text;
-    font-size: 5.4cqw;
+    font-size: 6cqw;
     font-weight: 600;
     line-height: 6.2cqw;
     overflow-wrap: break-word;
@@ -1508,4 +1508,153 @@ body
     line-height: 1;
     letter-spacing: .04em;
     text-transform: uppercase;
+}
+
+/* Страница «Акции и новости»: табы-фильтры и лента готовых баннеров.
+   Карточки — единые картинки из админки: макет пришёл растровым слоем,
+   поэтому фото, текст и стрелки уже внутри файла, а вёрстка отвечает
+   за сетку, скругления, тени и фильтр по категориям. */
+
+.feed-page
+{
+    position: relative;
+    padding-top: var(--header-h, 185px);
+    background: #fff;
+}
+
+.feed-main
+{
+    position: relative;
+    z-index: 1;
+    padding-bottom: 90px;
+}
+
+.feed-tabs
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 80px;
+    margin-top: 30px;
+}
+
+.feed-tab
+{
+    padding: 0 0 8px;
+    color: $color-text;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+
+    &:hover
+    {
+        color: $color-accent;
+    }
+
+    &:focus-visible
+    {
+        outline: 2px solid $color-accent;
+        outline-offset: 4px;
+    }
+
+    &.is-active
+    {
+        color: $color-accent;
+        border-bottom-color: $color-accent;
+    }
+}
+
+.feed-list
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 39px 30px;
+    margin-top: 65px;
+}
+
+.feed-item
+{
+    display: block;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(44, 55, 61, .12);
+
+    &[hidden]
+    {
+        display: none;
+    }
+
+    &:focus-visible
+    {
+        outline: 3px solid $color-accent;
+        outline-offset: 3px;
+    }
+}
+
+.feed-item--featured
+{
+    grid-column: 1 / -1;
+}
+
+.feed-item-image
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+}
+
+.feed-social
+{
+    position: relative;
+    margin-top: 76px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 12px 28px rgba(44, 55, 61, .12);
+}
+
+.feed-social-image
+{
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Прозрачные ссылки поверх кнопок VK и MAX на картинке баннера.
+   Координаты — доли от 1202×247, поэтому не зависят от ширины экрана. */
+.feed-social-link
+{
+    position: absolute;
+    border-radius: 24px;
+
+    &:focus-visible
+    {
+        outline: 3px solid $color-accent;
+        outline-offset: -3px;
+    }
+}
+
+.feed-social-link-vk
+{
+    top: 22.3%;
+    left: 48.8%;
+    width: 21.9%;
+    height: 53.4%;
+}
+
+.feed-social-link-max
+{
+    top: 21.9%;
+    left: 72.3%;
+    width: 20.8%;
+    height: 52.2%;
 }

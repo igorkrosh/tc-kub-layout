@@ -6,6 +6,7 @@ function Core()
 {
     InitNumbersMotion();
     InitCategories();
+    InitFeedTabs();
     InitOwlCarousel();
     InitHeaderMenu();
     InitHeaderScroll();
@@ -386,6 +387,36 @@ function InitCategories()
 
     // выбор остаётся на последней наведённой категории
 }
+
+/* «Акции и новости»: табы фильтруют карточки ленты по data-category.
+   Категория задаётся в разметке, поэтому порядок карточек может быть любым.
+   Соцсети не фильтруются — это отдельный блок, а не карточка ленты. */
+function InitFeedTabs()
+{
+    const tabs = document.querySelectorAll('.feed-tab');
+    const items = document.querySelectorAll('.feed-item');
+
+    if (!tabs.length || !items.length)
+        return;
+
+    tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+            const filter = tab.dataset.feedFilter;
+
+            tabs.forEach(function (item) {
+                const active = item === tab;
+
+                item.classList.toggle('is-active', active);
+                item.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+
+            items.forEach(function (item) {
+                item.hidden = filter !== 'all' && item.dataset.category !== filter;
+            });
+        });
+    });
+}
+
 /* Слайдер hero инициализируется после load, а не по DOMContentLoaded:
    OwlCarousel запоминает ширину элементов при старте, и если шрифты или
    скроллбар ещё не устоялись, слайды остаются уже ширины страницы.
