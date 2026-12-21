@@ -3,13 +3,14 @@
     //- одним растровым слоем, поэтому текст, фото и стрелки уже внутри файла.
     //- Админка меняет файл, вёрстку трогать не нужно. Категория нужна только
     //- для фильтра табами (акция / новость / событие).
+    //- Ширина карточки зависит от позиции в ленте (1–2–1), поэтому отдельного
+    //- признака «широкая» в данных нет — правило живёт в CSS.
     const feedItems = [
         {
             image: 'feed-banner.jpg',
             width: 1202,
             height: 411,
             category: 'promo',
-            featured: true,
             alt: 'Двойная выгода — скидки, подарки и специальные предложения в магазинах ТЦ «Куб»',
             href: '#',
         },
@@ -59,7 +60,6 @@ main.feed-main
             each item in feedItems
                 a.feed-item(
                     href=item.href
-                    class={ 'feed-item--featured': item.featured }
                     data-category=item.category
                 )
                     img.feed-item-image(
